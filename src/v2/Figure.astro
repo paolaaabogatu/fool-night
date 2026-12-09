@@ -1,0 +1,262 @@
+---
+// Original character: a gaunt young man in a high-collared coat, mid-transfloration.
+// Viewer's left half of the face is human, the right half has become flowers.
+
+function ring(cx: number, cy: number, r: number, n: number, fill: string, rot = 0, stretch = 0.6) {
+	let out = '';
+	for (let i = 0; i < n; i++) {
+		const a = rot + (360 / n) * i;
+		out += `<path d="M${cx} ${cy} C${cx - r * 0.55} ${cy - r * stretch} ${cx - r * 0.35} ${cy - r} ${cx} ${cy - r} C${cx + r * 0.35} ${cy - r} ${cx + r * 0.55} ${cy - r * stretch} ${cx} ${cy} Z" fill="${fill}" stroke="#1a0f08" stroke-width="2" transform="rotate(${a} ${cx} ${cy})"/>`;
+	}
+	return out;
+}
+
+function rose(cx: number, cy: number, r: number, a: string, b: string, c: string, rot = 0) {
+	return `<g class="sway" style="transform-origin:${cx}px ${cy}px">
+		${ring(cx, cy, r, 7, a, rot, 0.75)}
+		${ring(cx, cy, r * 0.72, 6, b, rot + 25, 0.75)}
+		${ring(cx, cy, r * 0.45, 5, c, rot + 10, 0.8)}
+		<circle cx="${cx}" cy="${cy}" r="${r * 0.16}" fill="#ffefb0" stroke="#1a0f08" stroke-width="2" class="pollen"/>
+	</g>`;
+}
+
+function star(cx: number, cy: number, r: number, fill: string, inner: string, rot = 0) {
+	return `<g class="sway slow" style="transform-origin:${cx}px ${cy}px">
+		${ring(cx, cy, r, 6, fill, rot, 0.35)}
+		<circle cx="${cx}" cy="${cy}" r="${r * 0.22}" fill="${inner}" stroke="#1a0f08" stroke-width="2"/>
+	</g>`;
+}
+
+function leaf(x: number, y: number, len: number, ang: number, fill = '#3f6b3a') {
+	return `<g transform="rotate(${ang} ${x} ${y})">
+		<path d="M${x} ${y} C${x + len * 0.3} ${y - len * 0.28} ${x + len * 0.75} ${y - len * 0.22} ${x + len} ${y} C${x + len * 0.75} ${y + len * 0.22} ${x + len * 0.3} ${y + len * 0.28} ${x} ${y} Z" fill="${fill}" stroke="#1a0f08" stroke-width="2"/>
+		<path d="M${x} ${y} L${x + len * 0.9} ${y}" stroke="#1a0f08" stroke-width="1.2" opacity=".6"/>
+	</g>`;
+}
+
+const face =
+	'M232 232 C230 172 262 132 300 130 C344 130 370 168 370 232 C370 300 358 360 338 410 C326 440 314 462 300 466 C286 462 274 440 262 410 C242 360 232 300 232 232 Z';
+
+const flowers = [
+	leaf(340, 300, 70, -30), leaf(345, 230, 64, -70, '#2f5530'), leaf(360, 360, 60, 20),
+	leaf(318, 175, 58, -110, '#4d7d42'), leaf(372, 285, 58, 5, '#2f5530'),
+	star(372, 196, 30, '#9b7fd6', '#ffd479', 8),
+	rose(338, 272, 52, '#f2c43a', '#ffd95e', '#fff0a0', 0),
+	rose(330, 352, 30, '#d8434f', '#ef6a6a', '#ffb3a0', 20),
+	star(362, 400, 18, '#5aa7e0', '#fff', 0),
+	rose(306, 158, 24, '#ff7aa8', '#ffa0c2', '#ffe0ea', 12),
+	star(388, 330, 16, '#ff9b45', '#fff3c4', 18),
+	star(352, 140, 15, '#6fd6c1', '#fff', 4),
+	leaf(330, 430, 50, 40, '#4d7d42'),
+	rose(342, 428, 26, '#ff7aa8', '#ffa0c2', '#ffe0ea', 30),
+	star(318, 212, 19, '#ffffff', '#f2c43a', 12),
+	star(320, 395, 13, '#f2c43a', '#fff', 0),
+].join('');
+---
+
+<svg class="figure" viewBox="0 0 600 800" role="img" aria-label="Un personaj original: un tânăr cu jumătate de față umană și jumătate transformată în flori">
+	<defs>
+		<clipPath id="faceClip"><path d={face} /></clipPath>
+		<clipPath id="halfR"><rect x="301" y="0" width="300" height="800" /></clipPath>
+		<filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+			<feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n" />
+			<feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" />
+		</filter>
+		<filter id="neon" x="-50%" y="-50%" width="200%" height="200%">
+			<feGaussianBlur stdDeviation="3" result="b" />
+			<feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+		</filter>
+		<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+			<line x1="0" y1="0" x2="0" y2="6" stroke="#2a160b" stroke-width="1.4" />
+		</pattern>
+		<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#d9b38c" />
+			<stop offset="1" stop-color="#a87b55" />
+		</linearGradient>
+		<linearGradient id="bark" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#5d6b45" />
+			<stop offset="1" stop-color="#2c3a26" />
+		</linearGradient>
+		<linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#3a302a" />
+			<stop offset="1" stop-color="#16110e" />
+		</linearGradient>
+	</defs>
+
+	<g filter="url(#rough)">
+		<!-- coat -->
+		<path d="M100 800 C110 640 190 570 268 528 L300 580 L332 528 C410 570 490 640 500 800 Z" fill="url(#coat)" stroke="#0d0806" stroke-width="4" />
+		<path d="M150 800 C170 700 200 640 250 600" fill="none" stroke="#0d0806" stroke-width="3" opacity=".6" />
+		<path d="M450 800 C430 700 400 640 350 600" fill="none" stroke="#0d0806" stroke-width="3" opacity=".6" />
+		<!-- neck -->
+		<path d="M272 430 L268 540 L300 585 L332 540 L328 430 Z" fill="url(#skin)" stroke="#1a0f08" stroke-width="3" />
+		<path d="M283 470 L288 545 M317 470 L312 545" stroke="#6b4428" stroke-width="2" fill="none" />
+		<path d="M268 500 L300 585 L300 520 Z" fill="url(#hatch)" opacity=".5" />
+		<!-- high collar -->
+		<path d="M262 500 L215 640 L300 585 Z" fill="#2a221d" stroke="#0d0806" stroke-width="4" />
+		<path d="M338 500 L385 640 L300 585 Z" fill="#2a221d" stroke="#0d0806" stroke-width="4" />
+		<circle cx="300" cy="640" r="7" fill="#7a6a5a" stroke="#0d0806" stroke-width="2" />
+		<circle cx="300" cy="700" r="7" fill="#7a6a5a" stroke="#0d0806" stroke-width="2" />
+
+		<!-- ear -->
+		<path d="M236 262 C214 256 210 300 236 316" fill="url(#skin)" stroke="#1a0f08" stroke-width="3" />
+
+		<!-- face -->
+		<path d={face} fill="url(#skin)" stroke="#1a0f08" stroke-width="4" />
+		<!-- gaunt shading on the human half -->
+		<path d="M240 300 C248 345 262 380 280 412 L268 416 C250 380 238 340 236 300 Z" fill="#7a5233" opacity=".55" />
+		<path d="M244 296 C250 330 262 360 276 392" fill="none" stroke="url(#hatch)" stroke-width="16" opacity=".55" />
+		<path d="M258 300 C266 312 280 316 292 312" fill="none" stroke="#6b4428" stroke-width="2" />
+
+		<!-- the flower half: bark-like skin inside the face outline -->
+		<g clip-path="url(#halfR)">
+			<g clip-path="url(#faceClip)">
+				<rect x="300" y="120" width="80" height="360" fill="url(#bark)" />
+				<path d="M300 200 C330 220 320 260 350 280 M300 320 C340 330 330 380 360 400 M300 420 C320 410 330 430 345 420" stroke="#1d2a17" stroke-width="3" fill="none" />
+			</g>
+		</g>
+
+		<!-- human eye, brow, nose, mouth -->
+		<path d="M244 250 L292 258" stroke="#1a0f08" stroke-width="6" stroke-linecap="round" />
+		<g class="eye">
+			<path d="M246 274 C256 260 280 258 293 272 C281 283 258 285 246 274 Z" fill="#f4ecd8" stroke="#1a0f08" stroke-width="3" />
+			<circle class="iris" cx="270" cy="272" r="8.5" fill="#3fe6b8" />
+			<circle cx="270" cy="272" r="3.6" fill="#05110d" />
+			<circle cx="273" cy="269" r="1.8" fill="#fff" />
+			<path d="M244 272 C256 258 282 256 295 271" fill="none" stroke="#1a0f08" stroke-width="4" stroke-linecap="round" />
+		</g>
+		<path d="M250 290 C262 296 278 296 290 290" fill="none" stroke="#6b4428" stroke-width="2" opacity=".8" />
+		<path d="M300 288 L291 338 L304 342" fill="none" stroke="#1a0f08" stroke-width="3" stroke-linejoin="round" />
+		<!-- half grin -->
+		<path d="M254 380 C270 402 290 408 301 406 L301 384 C284 388 268 386 254 380 Z" fill="#2a0e0a" stroke="#1a0f08" stroke-width="3" />
+		<path d="M258 384 C272 392 288 394 301 392 L301 398 C287 400 271 398 260 390 Z" fill="#f4ecd8" />
+		<path d="M268 388 L268 396 M279 391 L279 399 M290 392 L290 400" stroke="#1a0f08" stroke-width="1.5" />
+
+		<!-- the seam where the transfloration is spreading -->
+		<path class="seam-dark" d="M300 128 L306 165 L296 205 L307 245 L297 285 L308 325 L298 365 L305 405 L300 466" fill="none" stroke="#1a0f08" stroke-width="6" />
+		<path d="M297 285 L280 293 L270 287 M298 365 L282 356 L276 362 M296 205 L282 214" fill="none" stroke="#1a0f08" stroke-width="2.5" />
+
+		<!-- hair -->
+		<path
+			d="M214 262 L200 198 L172 182 L212 164 L194 112 L240 126 L244 76 L280 106 L300 54 L324 104 L364 70 L362 120 L410 108 L388 156 L426 172 L392 194 L388 262 C378 204 360 174 300 168 C244 172 226 204 214 262 Z"
+			fill="#1c1a1f"
+			stroke="#09080a"
+			stroke-width="4"
+		/>
+		<path d="M252 170 L238 226 L262 186 L266 238 L282 178" fill="#1c1a1f" stroke="#09080a" stroke-width="3" />
+		<path d="M230 140 L262 150 M330 120 L346 146 M270 96 L286 130" stroke="#3a3640" stroke-width="3" fill="none" />
+	</g>
+
+	<!-- glowing seam on top of the grit -->
+	<path class="seam" d="M300 128 L306 165 L296 205 L307 245 L297 285 L308 325 L298 365 L305 405 L300 466" fill="none" stroke="#7fffd4" stroke-width="2" filter="url(#neon)" />
+
+	<!-- creeping vines onto the human side and down the neck -->
+	<g class="vines" filter="url(#neon)">
+		<path pathLength="1" d="M304 240 C284 236 276 224 262 228 C250 232 246 222 238 218" />
+		<path pathLength="1" d="M306 330 C288 336 286 352 270 350" />
+		<path pathLength="1" d="M318 440 C324 480 314 510 322 540 C328 570 316 590 324 620" />
+	</g>
+
+	<g class="flowers" filter="url(#rough)" set:html={flowers} />
+
+	<!-- falling petals from the flower half -->
+	<g class="drops">
+		<ellipse cx="350" cy="300" rx="6" ry="10" fill="#f2c43a" />
+		<ellipse cx="335" cy="360" rx="5" ry="9" fill="#d8434f" />
+		<ellipse cx="372" cy="210" rx="5" ry="8" fill="#9b7fd6" />
+		<ellipse cx="320" cy="170" rx="4" ry="7" fill="#ff7aa8" />
+	</g>
+</svg>
+
+<style>
+	.figure {
+		display: block;
+		height: 100%;
+		width: auto;
+		overflow: visible;
+	}
+
+	.eye {
+		transform-origin: 270px 272px;
+		animation: blink 5.5s infinite;
+	}
+
+	@keyframes blink {
+		0%, 94%, 100% { transform: scaleY(1); }
+		96% { transform: scaleY(0.08); }
+	}
+
+	.iris {
+		filter: drop-shadow(0 0 6px #3fe6b8);
+		animation: irisPulse 2.4s ease-in-out infinite;
+	}
+
+	@keyframes irisPulse {
+		50% { fill: #a6ffe6; }
+	}
+
+	.seam {
+		stroke-dasharray: 6 4;
+		animation: seam 1.2s linear infinite, seamGlow 2.4s ease-in-out infinite;
+	}
+
+	@keyframes seam {
+		to { stroke-dashoffset: -20; }
+	}
+
+	@keyframes seamGlow {
+		50% { opacity: 0.4; }
+	}
+
+	.vines path {
+		fill: none;
+		stroke: #7fffd4;
+		stroke-width: 2.2;
+		stroke-linecap: round;
+		stroke-dasharray: 1;
+		animation: creep 6s ease-in-out infinite alternate;
+	}
+
+	.vines path:nth-child(2) { animation-delay: -2s; }
+	.vines path:nth-child(3) { animation-delay: -4s; }
+
+	@keyframes creep {
+		from { stroke-dashoffset: 1; }
+		to { stroke-dashoffset: 0; }
+	}
+
+	:global(.figure .sway) {
+		animation: sway 4.5s ease-in-out infinite alternate;
+	}
+
+	:global(.figure .sway.slow) {
+		animation-duration: 6.5s;
+		animation-direction: alternate-reverse;
+	}
+
+	@keyframes sway {
+		from { transform: rotate(-5deg) scale(0.98); }
+		to { transform: rotate(5deg) scale(1.03); }
+	}
+
+	:global(.figure .pollen) {
+		filter: drop-shadow(0 0 6px #ffe680);
+	}
+
+	.drops ellipse {
+		animation: fall 5s linear infinite;
+		transform-box: fill-box;
+		transform-origin: center;
+		opacity: 0;
+	}
+
+	.drops ellipse:nth-child(2) { animation-delay: -1.2s; }
+	.drops ellipse:nth-child(3) { animation-delay: -2.6s; }
+	.drops ellipse:nth-child(4) { animation-delay: -3.8s; }
+
+	@keyframes fall {
+		0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+		10% { opacity: 1; }
+		100% { transform: translate(80px, 420px) rotate(320deg); opacity: 0; }
+	}
+</style>
