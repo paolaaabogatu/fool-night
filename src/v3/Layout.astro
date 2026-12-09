@@ -1,0 +1,152 @@
+---
+interface Props {
+	title?: string;
+}
+const { title = 'Fool Night // Transflora' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ro">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content="Fan page neoficial inspirat de Fool Night: un personaj pe jumătate floare și o arhivă holografică despre anime." />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Shippori+Mincho:wght@500;800&family=Share+Tech+Mono&family=Inter:wght@300;400;600&display=swap"
+			rel="stylesheet"
+		/>
+		<title>{title}</title>
+	</head>
+	<body>
+		<div class="cursor" aria-hidden="true"><i></i></div>
+		<div class="grain" aria-hidden="true"></div>
+		<slot />
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		--ink: #0b0806;
+		--earth: #2a1d14;
+		--holo: #ffcf7a;
+		--holo-2: #6fe3ff;
+		--bloom: #ff4f86;
+		--sun: #f2c43a;
+		--text: #eef2f0;
+		--muted: #93a29c;
+		--mono: 'Share Tech Mono', ui-monospace, monospace;
+		--title: 'Bebas Neue', Impact, sans-serif;
+		--jp: 'Shippori Mincho', serif;
+		--body: 'Inter', system-ui, sans-serif;
+	}
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	html {
+		background: var(--ink);
+		color: var(--text);
+		font-family: var(--body);
+	}
+
+	body {
+		margin: 0;
+		overflow-x: hidden;
+		cursor: none;
+	}
+
+	::selection {
+		background: var(--holo);
+		color: #000;
+	}
+
+	.cursor {
+		position: fixed;
+		left: 0;
+		top: 0;
+		width: 34px;
+		height: 34px;
+		margin: -17px 0 0 -17px;
+		pointer-events: none;
+		z-index: 200;
+		border: 1px solid var(--holo);
+		clip-path: polygon(0 0, 30% 0, 30% 8%, 8% 8%, 8% 30%, 0 30%, 0 70%, 8% 70%, 8% 92%, 30% 92%, 30% 100%, 0 100%, 0 0, 100% 0, 100% 30%, 92% 30%, 92% 8%, 70% 8%, 70% 0, 100% 0, 100% 100%, 70% 100%, 70% 92%, 92% 92%, 92% 70%, 100% 70%, 100% 100%);
+		transition: width 0.2s, height 0.2s, margin 0.2s;
+	}
+
+	.cursor i {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 4px;
+		height: 4px;
+		margin: -2px;
+		background: var(--holo);
+		box-shadow: 0 0 8px var(--holo);
+	}
+
+	.cursor.big {
+		width: 60px;
+		height: 60px;
+		margin: -30px 0 0 -30px;
+		border-color: var(--bloom);
+	}
+
+	@media (hover: none) {
+		body {
+			cursor: auto;
+		}
+		.cursor {
+			display: none;
+		}
+	}
+
+	.grain {
+		position: fixed;
+		inset: -50%;
+		pointer-events: none;
+		z-index: 150;
+		opacity: 0.09;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+		animation: grain 0.5s steps(4) infinite;
+	}
+
+	@keyframes grain {
+		0% { transform: translate(0, 0); }
+		25% { transform: translate(-3%, 2%); }
+		50% { transform: translate(2%, -3%); }
+		75% { transform: translate(-1%, -2%); }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.001s !important;
+			animation-iteration-count: 1 !important;
+		}
+	}
+</style>
+
+<script>
+	const cursor = document.querySelector('.cursor') as HTMLElement;
+	let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
+	addEventListener('pointermove', (e) => {
+		mx = e.clientX;
+		my = e.clientY;
+		cursor.classList.toggle('big', !!(e.target as HTMLElement).closest('a, button, [data-hover]'));
+	});
+	(function follow() {
+		cx += (mx - cx) * 0.25;
+		cy += (my - cy) * 0.25;
+		cursor.style.transform = `translate(${cx}px, ${cy}px)`;
+		requestAnimationFrame(follow);
+	})();
+</script>

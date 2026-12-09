@@ -1,0 +1,880 @@
+---
+const files = [
+	{
+		code: 'SPF-01', label: 'Premisa', kanji: '雲', pos: '88% 12%',
+		short: 'Un secol fără soare.',
+		body: 'Un strat gros de nori acoperă Pământul de o sută de ani. Fără lumină, plantele nu mai cresc singure, iar oamenii au găsit o soluție pe cât de genială, pe atât de cumplită.',
+		stats: [['FĂRĂ SOARE', '100 ANI'], ['LUMINĂ', '3%'], ['STATUS', 'CRITIC']],
+	},
+	{
+		code: 'SPF-02', label: 'Transflorația', kanji: '変', pos: '30% 12%',
+		short: 'Omul devine plantă.',
+		body: 'Procedura prin care oamenii aflați aproape de final se transformă treptat în plante. Voluntarii primesc o sumă mare de bani pentru familiile lor. Mulți o aleg din sărăcie.',
+		stats: [['DURATĂ', 'LUNI'], ['RECOMPENSĂ', '¥¥¥'], ['REVERSIBIL', 'NU']],
+	},
+	{
+		code: 'SPF-03', label: 'Spiriflor', kanji: '花', pos: '18% 30%',
+		short: 'Florile care încă gândesc.',
+		body: 'Plantele uriașe născute din oameni. Produc energie și oxigen pentru orașele întunecate. Dar ceva din fiecare om rămâne prins înăuntru: amintiri, regrete, secrete.',
+		stats: [['ENERGIE', '∞'], ['CONȘTIENȚĂ', '??'], ['VOCI', 'DA']],
+	},
+	{
+		code: 'SUB-01', label: 'Toshiro Kamiya', kanji: '声', pos: '55% 28%',
+		short: 'Băiatul care aude plantele.',
+		body: 'Un tânăr sărac care abia își poate plăti mâncarea și medicamentele mamei bolnave. Se înscrie la transflorație pentru bani și descoperă că poate auzi vocile plantelor.',
+		stats: [['VOCE', 'KŌKI UCHIYAMA'], ['DAR', 'AUDE FLORILE'], ['STADIU', 'ÎN CURS']],
+	},
+	{
+		code: 'SUB-02', label: 'Yomiko Horai', kanji: '友', pos: '45% 48%',
+		short: 'Prietena din copilărie.',
+		body: 'Lucrează la Transflora Medical și trebuie să-l pregătească pe Toshiro pentru transformare. Apoi îl aduce în echipa care investighează cazurile legate de Spiriflor.',
+		stats: [['VOCE', 'M. KOTOBUKI'], ['ORGANIZAȚIE', 'TRANSFLORA'], ['ROL', 'ANCHETATOR']],
+	},
+	{
+		code: 'ORG-01', label: 'Transflora Medical', kanji: '医', pos: '45% 82%',
+		short: 'Clinica transformărilor.',
+		body: 'Instituția care se ocupă de transflorații. Aici lucrează Yomiko, iar Jin Hiragishi conduce echipa care cercetează Spiriflorii și secretele ascunse în ei.',
+		stats: [['ROL', 'PROCEDURĂ'], ['ȘEF ECHIPĂ', 'J. HIRAGISHI'], ['ACCES', 'RESTRÂNS']],
+	},
+	{
+		code: 'ARH-00', label: 'Producție', kanji: '夜', pos: '75% 55%',
+		short: 'Sunrise × Shaft pe Netflix.',
+		body: 'Adaptat după manga lui Kasumi Yasuda, publicată din 2020 în Big Comic Superior. Anime realizat de Sunrise și Shaft, în regia lui Atsushi Yukawa.',
+		stats: [['EPISOADE', '12'], ['PREMIERĂ', '26.11.2026'], ['PLATFORMĂ', 'NETFLIX']],
+	},
+];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="scene" style={`--n:${files.length}`}>
+	<div class="stage">
+		<canvas class="confetti" aria-hidden="true"></canvas>
+		<p class="bigword" aria-hidden="true">FOOL<br />NIGHT</p>
+		<p class="kanji" aria-hidden="true">花になる</p>
+
+		<div class="world">
+			<div class="helix">
+				<div class="fig">
+					<img class="base" src="/img/hero.jpg" alt="Personajul: jumătate din față ascunsă sub flori, cu confetti în jur" />
+					<img class="scan" src="/img/hero.jpg" alt="" aria-hidden="true" />
+					<div class="shaft" aria-hidden="true"></div>
+					<div class="scanline" aria-hidden="true"></div>
+				</div>
+
+				{files.map((f, i) => (
+					<article class="card" data-i={i} data-hover tabindex="0">
+						<div class="thumb" style={`background-position:${f.pos}`}>
+							<span class="code">{f.code}</span>
+							<span class="k">{f.kanji}</span>
+						</div>
+						<div class="txt">
+							<p class="row"><span>DOSAR {pad(i + 1)}/{pad(files.length)}</span><span class="live">● LIVE</span></p>
+							<h3 data-text={f.label}>{f.label}</h3>
+							<p class="short">{f.short}</p>
+							<div class="more">
+								<div>
+									<p class="body">{f.body}</p>
+									<dl>
+										{f.stats.map(([k, v]) => (
+											<div><dt>{k}</dt><dd>{v}</dd></div>
+										))}
+									</dl>
+								</div>
+							</div>
+						</div>
+						<span class="c tl" /><span class="c tr" /><span class="c bl" /><span class="c br" />
+					</article>
+				))}
+			</div>
+		</div>
+
+		<canvas class="dust" aria-hidden="true"></canvas>
+
+		<header class="top">
+			<div>
+				<p class="brand">FOOL NIGHT</p>
+				<p class="sub">// TRANSFLORA ARCHIVE · 花</p>
+			</div>
+			<div class="counter">
+				<span class="now">01</span><span class="of">/ {pad(files.length)}</span>
+				<p class="now-title">{files[0].label}</p>
+			</div>
+		</header>
+
+		<div class="progress" aria-hidden="true"><i></i></div>
+		<p class="hint">SCROLL ↓ ROTEȘTE ARHIVA</p>
+	</div>
+</section>
+
+<footer class="foot">
+	Fan page neoficial inspirat de anime-ul Fool Night. Nu e afiliat cu Netflix, Sunrise, Shaft sau autorii seriei. ·
+	<a href="/v1">v1</a> · <a href="/v2">v2</a>
+</footer>
+
+<style>
+	.scene {
+		position: relative;
+		height: calc(100vh + var(--n) * 75vh);
+	}
+
+	.stage {
+		position: sticky;
+		top: 0;
+		height: 100vh;
+		overflow: hidden;
+		isolation: isolate;
+		background:
+			radial-gradient(ellipse 45% 60% at 50% 45%, rgba(170, 110, 50, 0.28), transparent 70%),
+			radial-gradient(ellipse at 80% 20%, rgba(90, 55, 25, 0.5), transparent 60%),
+			linear-gradient(180deg, #120b06, #22150b 55%, #120b06);
+		font-family: var(--mono);
+	}
+
+	.confetti,
+	.dust {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+	}
+
+	.confetti { z-index: 0; }
+	.dust { z-index: 5; }
+
+	.bigword {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		translate: -50% -50%;
+		margin: 0;
+		z-index: 0;
+		font-family: var(--title);
+		font-size: 34vh;
+		line-height: 0.82;
+		text-align: center;
+		letter-spacing: 0.04em;
+		color: transparent;
+		-webkit-text-stroke: 1px rgba(255, 207, 122, 0.18);
+		white-space: nowrap;
+		pointer-events: none;
+	}
+
+	.kanji {
+		position: absolute;
+		left: 2.2rem;
+		bottom: 2rem;
+		margin: 0;
+		z-index: 1;
+		writing-mode: vertical-rl;
+		font-family: var(--jp);
+		font-weight: 800;
+		font-size: 2.4rem;
+		letter-spacing: 0.3em;
+		color: rgba(255, 207, 122, 0.35);
+	}
+
+	/* 3D world */
+	.world {
+		position: absolute;
+		inset: 0;
+		perspective: 1500px;
+		perspective-origin: 50% 45%;
+		z-index: 2;
+	}
+
+	.helix {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 0;
+		height: 0;
+		transform-style: preserve-3d;
+	}
+
+	.fig {
+		position: absolute;
+		height: 100vh;
+		aspect-ratio: 1086 / 1448;
+		transform: translate(-50%, -50%);
+		-webkit-mask: radial-gradient(ellipse 50% 57% at 52% 44%, #000 48%, transparent 100%);
+		mask: radial-gradient(ellipse 50% 57% at 52% 44%, #000 48%, transparent 100%);
+		opacity: var(--reveal, 0);
+		animation: glitch 7s infinite;
+	}
+
+	.fig img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
+	.fig .scan {
+		filter: grayscale(1) contrast(1.8) brightness(1.25) sepia(1) hue-rotate(150deg) saturate(3.5);
+		mix-blend-mode: screen;
+		clip-path: inset(-15% 0 100% 0);
+		animation: scan 6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+	}
+
+	.scanline {
+		position: absolute;
+		left: 0;
+		right: 0;
+		height: 2px;
+		top: -2%;
+		background: linear-gradient(90deg, transparent, #6fe3ff, #fff, #6fe3ff, transparent);
+		box-shadow: 0 0 18px #6fe3ff, 0 0 40px #6fe3ff;
+		animation: line 6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+	}
+
+	@keyframes scan {
+		0% { clip-path: inset(-15% 0 100% 0); }
+		55%, 100% { clip-path: inset(100% 0 -15% 0); }
+	}
+
+	@keyframes line {
+		0% { top: -2%; opacity: 1; }
+		55% { top: 100%; opacity: 1; }
+		56%, 100% { top: 100%; opacity: 0; }
+	}
+
+	.shaft {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(115deg, transparent 35%, rgba(255, 214, 150, 0.22) 47%, rgba(255, 240, 210, 0.3) 50%, transparent 62%);
+		background-size: 300% 100%;
+		mix-blend-mode: screen;
+		animation: shaft 9s ease-in-out infinite;
+	}
+
+	@keyframes shaft {
+		0%, 100% { background-position: 100% 0; }
+		50% { background-position: 0% 0; }
+	}
+
+	@keyframes glitch {
+		0%, 91%, 100% { filter: none; translate: 0 0; }
+		92% { filter: drop-shadow(5px 0 0 rgba(255, 40, 90, 0.7)) drop-shadow(-5px 0 0 rgba(60, 220, 255, 0.7)); translate: -4px 0; }
+		93% { filter: none; translate: 3px 0; }
+		94% { filter: drop-shadow(-3px 0 0 rgba(255, 40, 90, 0.6)) drop-shadow(3px 0 0 rgba(60, 220, 255, 0.6)); translate: 0 0; }
+		95% { filter: none; }
+	}
+
+	/* Cards */
+	.card {
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 300px;
+		color: #f5ead8;
+		background: linear-gradient(160deg, rgba(60, 40, 22, 0.6), rgba(18, 12, 8, 0.82));
+		border: 1px solid rgba(255, 207, 122, 0.45);
+		box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(255, 207, 122, 0.08);
+		clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+		opacity: var(--o, 0);
+		filter: blur(calc((1 - var(--m, 0)) * 3px)) brightness(calc(0.55 + var(--m, 0) * 0.45));
+		outline: none;
+		will-change: transform, opacity;
+		cursor: none;
+	}
+
+	.card::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		pointer-events: none;
+		background: repeating-linear-gradient(0deg, rgba(255, 207, 122, 0.06) 0 1px, transparent 1px 3px);
+	}
+
+	.card::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: -40%;
+		height: 40%;
+		z-index: 2;
+		pointer-events: none;
+		background: linear-gradient(transparent, rgba(111, 227, 255, 0.18), transparent);
+		animation: sweep 3.2s linear infinite;
+	}
+
+	@keyframes sweep {
+		to { top: 110%; }
+	}
+
+	.card:hover,
+	.card:focus-visible {
+		border-color: #6fe3ff;
+		box-shadow: 0 0 50px rgba(111, 227, 255, 0.35), inset 0 0 40px rgba(111, 227, 255, 0.12);
+		filter: none;
+	}
+
+	.thumb {
+		position: relative;
+		height: 120px;
+		background-image: url('/img/hero.jpg');
+		background-size: 340%;
+		filter: sepia(0.4) contrast(1.15);
+		transition: background-size 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.4s;
+	}
+
+	.card:hover .thumb,
+	.card.front .thumb {
+		background-size: 380%;
+	}
+
+	.card:hover .thumb {
+		filter: grayscale(1) contrast(1.6) sepia(1) hue-rotate(150deg) saturate(3);
+	}
+
+	.thumb::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(transparent 40%, rgba(18, 12, 8, 0.95));
+	}
+
+	.code {
+		position: absolute;
+		left: 0.8rem;
+		top: 0.6rem;
+		z-index: 1;
+		font-size: 0.7rem;
+		letter-spacing: 0.12em;
+		color: #120b06;
+		background: var(--holo);
+		padding: 0.15rem 0.45rem;
+	}
+
+	.k {
+		position: absolute;
+		right: 0.7rem;
+		bottom: -0.6rem;
+		z-index: 1;
+		font-family: var(--jp);
+		font-weight: 800;
+		font-size: 3.4rem;
+		color: transparent;
+		-webkit-text-stroke: 1px var(--holo);
+	}
+
+	.txt {
+		padding: 0.6rem 1.1rem 1.1rem;
+	}
+
+	.row {
+		display: flex;
+		justify-content: space-between;
+		margin: 0 0 0.3rem;
+		font-size: 0.65rem;
+		letter-spacing: 0.12em;
+		color: rgba(255, 207, 122, 0.75);
+	}
+
+	.live {
+		color: #ff5a6e;
+		animation: blinkLive 1s steps(1) infinite;
+	}
+
+	@keyframes blinkLive {
+		50% { opacity: 0.25; }
+	}
+
+	.card h3 {
+		position: relative;
+		margin: 0;
+		font-family: var(--title);
+		font-weight: 400;
+		font-size: 2.1rem;
+		letter-spacing: 0.05em;
+		line-height: 1;
+		color: #fff4e0;
+		text-shadow: 0 0 18px rgba(255, 207, 122, 0.45);
+	}
+
+	.card:hover h3::before,
+	.card:hover h3::after,
+	.card.front h3::before,
+	.card.front h3::after {
+		content: attr(data-text);
+		position: absolute;
+		inset: 0;
+		mix-blend-mode: screen;
+		animation: rgb 2.2s infinite steps(1);
+	}
+
+	.card h3::before { color: #ff3d6e; }
+	.card h3::after { color: #6fe3ff; animation-direction: reverse !important; }
+
+	@keyframes rgb {
+		0%, 100% { transform: none; clip-path: inset(0 0 100% 0); }
+		8% { transform: translate(-3px, 0); clip-path: inset(15% 0 50% 0); }
+		10% { transform: none; clip-path: inset(0 0 100% 0); }
+		58% { transform: translate(3px, 0); clip-path: inset(60% 0 8% 0); }
+		60% { transform: none; clip-path: inset(0 0 100% 0); }
+	}
+
+	.short {
+		margin: 0.35rem 0 0;
+		font-size: 0.78rem;
+		color: #c9b89c;
+	}
+
+	.more {
+		display: grid;
+		grid-template-rows: 0fr;
+		transition: grid-template-rows 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	.more > div {
+		overflow: hidden;
+	}
+
+	.card.front .more,
+	.card:hover .more,
+	.card:focus-visible .more {
+		grid-template-rows: 1fr;
+	}
+
+	.body {
+		margin: 0.7rem 0 0.8rem;
+		font-family: var(--body);
+		font-size: 0.85rem;
+		line-height: 1.6;
+		color: #eadcc4;
+	}
+
+	dl {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 0.5rem;
+		margin: 0;
+	}
+
+	dl div {
+		border-left: 2px solid var(--holo);
+		padding-left: 0.45rem;
+	}
+
+	dt {
+		font-size: 0.55rem;
+		letter-spacing: 0.08em;
+		color: #a8977c;
+	}
+
+	dd {
+		margin: 0.15rem 0 0;
+		font-family: var(--title);
+		font-size: 1.05rem;
+		letter-spacing: 0.04em;
+		color: var(--holo);
+	}
+
+	.c {
+		position: absolute;
+		z-index: 3;
+		width: 12px;
+		height: 12px;
+		border: solid var(--holo);
+		pointer-events: none;
+	}
+
+	.c.tl { top: 5px; left: 5px; border-width: 1px 0 0 1px; }
+	.c.tr { top: 5px; right: 5px; border-width: 1px 1px 0 0; }
+	.c.bl { bottom: 5px; left: 5px; border-width: 0 0 1px 1px; }
+	.c.br { bottom: 5px; right: 5px; border-width: 0 1px 1px 0; }
+
+	/* HUD */
+	.top {
+		position: absolute;
+		inset: 0 0 auto 0;
+		z-index: 6;
+		display: flex;
+		justify-content: space-between;
+		padding: 1.5rem 2.2rem;
+		pointer-events: none;
+	}
+
+	.brand {
+		margin: 0;
+		font-family: var(--title);
+		font-size: 2.3rem;
+		letter-spacing: 0.12em;
+		line-height: 1;
+		color: #fff2da;
+		text-shadow: 0 0 20px rgba(255, 207, 122, 0.5);
+	}
+
+	.sub {
+		margin: 0.35rem 0 0;
+		font-size: 0.72rem;
+		letter-spacing: 0.14em;
+		color: var(--holo);
+	}
+
+	.counter {
+		text-align: right;
+		color: var(--holo);
+	}
+
+	.now {
+		font-family: var(--title);
+		font-size: 3.2rem;
+		line-height: 1;
+		color: #fff2da;
+	}
+
+	.of {
+		font-size: 0.85rem;
+		margin-left: 0.3rem;
+	}
+
+	.now-title {
+		margin: 0.2rem 0 0;
+		font-size: 0.72rem;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+	}
+
+	.progress {
+		position: absolute;
+		left: 50%;
+		bottom: 1.4rem;
+		width: min(320px, 60vw);
+		height: 2px;
+		translate: -50% 0;
+		z-index: 6;
+		background: rgba(255, 207, 122, 0.15);
+	}
+
+	.progress i {
+		display: block;
+		height: 100%;
+		width: calc(var(--p, 0) * 100%);
+		background: linear-gradient(90deg, var(--holo), #6fe3ff);
+		box-shadow: 0 0 10px #6fe3ff;
+	}
+
+	.hint {
+		position: absolute;
+		left: 50%;
+		bottom: 2.4rem;
+		translate: -50% 0;
+		margin: 0;
+		z-index: 6;
+		font-size: 0.7rem;
+		letter-spacing: 0.25em;
+		color: var(--holo);
+		opacity: calc(1 - var(--p, 0) * 8);
+		animation: blinkLive 1.6s steps(1) infinite;
+	}
+
+	.foot {
+		padding: 2rem;
+		text-align: center;
+		font-family: var(--mono);
+		font-size: 0.72rem;
+		color: #7a6a55;
+		background: #120b06;
+	}
+
+	.foot a {
+		color: var(--holo);
+	}
+
+	@media (max-width: 760px) {
+		.card { width: 240px; }
+		.thumb { height: 90px; }
+		.bigword { font-size: 22vh; }
+		.top { padding: 1rem; }
+		.kanji { display: none; }
+	}
+</style>
+
+<script>
+	const scene = document.querySelector('.scene') as HTMLElement;
+	const stage = scene.querySelector('.stage') as HTMLElement;
+	const helix = scene.querySelector('.helix') as HTMLElement;
+	const fig = scene.querySelector('.fig') as HTMLElement;
+	const base = fig.querySelector('.base') as HTMLImageElement;
+	const cards = [...scene.querySelectorAll<HTMLElement>('.card')];
+	const nowEl = scene.querySelector('.now') as HTMLElement;
+	const nowTitle = scene.querySelector('.now-title') as HTMLElement;
+	const dust = scene.querySelector('.dust') as HTMLCanvasElement;
+	const dctx = dust.getContext('2d')!;
+	const conf = scene.querySelector('.confetti') as HTMLCanvasElement;
+	const cctx = conf.getContext('2d')!;
+	const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const N = cards.length;
+	const titles = cards.map((c) => c.querySelector('h3')!.textContent || '');
+
+	const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+	const range = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
+	const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+
+	let W = 0, H = 0;
+	const dpr = Math.min(devicePixelRatio || 1, 2);
+	function size() {
+		W = stage.clientWidth;
+		H = stage.clientHeight;
+		for (const c of [dust, conf]) {
+			c.width = W * dpr;
+			c.height = H * dpr;
+		}
+		dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+	}
+	size();
+	addEventListener('resize', size);
+
+	// ---------- dust particles
+	type Dot = { x: number; y: number; tx: number; ty: number; vx: number; vy: number; life: number; max: number; mode: 0 | 1 | 2; c: string; s: number };
+	const dots: Dot[] = [];
+	const COLORS = ['255,207,122', '255,236,200', '111,227,255', '255,120,90'];
+	const pick = () => COLORS[Math.random() < 0.55 ? 0 : Math.random() < 0.5 ? 1 : Math.random() < 0.7 ? 2 : 3];
+
+	function inRect(r: DOMRect) {
+		return { x: r.left + Math.random() * r.width, y: r.top + Math.random() * r.height };
+	}
+
+	// mode 0: converge into the card (assembling), 1: blow away (dissolving), 2: edge sparkle
+	function emit(r: DOMRect, n: number, mode: 0 | 1 | 2) {
+		if (reduced) n = Math.ceil(n / 4);
+		for (let k = 0; k < n; k++) {
+			const p = inRect(r);
+			if (mode === 2) {
+				const side = (Math.random() * 4) | 0;
+				if (side === 0) p.y = r.top;
+				else if (side === 1) p.y = r.bottom;
+				else if (side === 2) p.x = r.left;
+				else p.x = r.right;
+			}
+			const a = Math.random() * Math.PI * 2;
+			const d = 60 + Math.random() * 220;
+			dots.push({
+				x: mode === 0 ? p.x + Math.cos(a) * d : p.x,
+				y: mode === 0 ? p.y + Math.sin(a) * d : p.y,
+				tx: p.x, ty: p.y,
+				vx: mode === 1 ? 1 + Math.random() * 4 : (Math.random() - 0.5) * 0.4,
+				vy: mode === 1 ? -0.5 - Math.random() * 2.5 : -0.2 - Math.random() * 0.4,
+				life: 0,
+				max: mode === 0 ? 30 + Math.random() * 25 : mode === 1 ? 50 + Math.random() * 50 : 30 + Math.random() * 30,
+				mode,
+				c: pick(),
+				s: Math.random() < 0.85 ? 1.4 : 2.6,
+			});
+		}
+	}
+
+	// ---------- intro: the portrait assembles from dust
+	type Px = { x: number; y: number; sx: number; sy: number; c: string; d: number };
+	let introPx: Px[] = [];
+	let introStart = 0;
+	const INTRO_MS = reduced ? 10 : 2600;
+
+	function buildIntro() {
+		const off = document.createElement('canvas');
+		const w = 150, h = Math.round(150 * 1448 / 1086);
+		off.width = w;
+		off.height = h;
+		const o = off.getContext('2d')!;
+		o.drawImage(base, 0, 0, w, h);
+		const data = o.getImageData(0, 0, w, h).data;
+		const r = fig.getBoundingClientRect();
+		const s = stage.getBoundingClientRect();
+		introPx = [];
+		for (let y = 0; y < h; y += 2) {
+			for (let x = 0; x < w; x += 2) {
+				const i = (y * w + x) * 4;
+				const lum = data[i] * 0.3 + data[i + 1] * 0.59 + data[i + 2] * 0.11;
+				const ex = (x / w - 0.52) / 0.5, ey = (y / h - 0.44) / 0.57;
+				if (lum < 35 || ex * ex + ey * ey > 1) continue;
+				const tx = r.left - s.left + (x / w) * r.width;
+				const ty = r.top - s.top + (y / h) * r.height;
+				const a = Math.random() * Math.PI * 2;
+				const dist = 300 + Math.random() * Math.max(W, H) * 0.6;
+				introPx.push({ x: tx, y: ty, sx: tx + Math.cos(a) * dist, sy: ty + Math.sin(a) * dist, c: `rgb(${data[i]},${data[i + 1]},${data[i + 2]})`, d: Math.random() * 0.35 });
+			}
+		}
+		introStart = performance.now();
+	}
+
+	function startIntro() {
+		try {
+			buildIntro();
+		} catch {
+			introStart = performance.now() - INTRO_MS;
+		}
+	}
+	if (base.complete && base.naturalWidth) startIntro();
+	else base.addEventListener('load', startIntro, { once: true });
+
+	function drawIntro(now: number) {
+		if (!introStart) return 0;
+		const t = clamp((now - introStart) / INTRO_MS);
+		const cell = Math.max(2, (fig.getBoundingClientRect().width / 150) * 2);
+		if (t < 1) {
+			for (const p of introPx) {
+				const k = ease(clamp((t - p.d) / (1 - 0.35)));
+				const x = p.sx + (p.x - p.sx) * k;
+				const y = p.sy + (p.y - p.sy) * k;
+				dctx.globalAlpha = (0.2 + 0.8 * k) * (1 - range(t, 0.85, 1));
+				dctx.fillStyle = p.c;
+				dctx.fillRect(x, y, k > 0.98 ? cell : 1.6, k > 0.98 ? cell : 1.6);
+			}
+			dctx.globalAlpha = 1;
+		}
+		return range(t, 0.72, 1);
+	}
+
+	// ---------- confetti and petals, like the artwork
+	const CONF = ['#d8432f', '#e8b23a', '#3f8a3a', '#3a5aa8', '#e86a2a', '#c94060'];
+	const bits = Array.from({ length: reduced ? 18 : 55 }, (_, i) => ({
+		x: Math.random(), y: Math.random(), s: 6 + Math.random() * 12,
+		v: 0.0005 + Math.random() * 0.001, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.04,
+		c: CONF[i % CONF.length], flip: Math.random() * 6.28, depth: 0.35 + Math.random() * 0.65, petal: i % 7 === 0,
+	}));
+
+	function drawConfetti(mx: number) {
+		cctx.clearRect(0, 0, W, H);
+		for (const b of bits) {
+			b.y += b.v * b.depth;
+			b.r += b.vr;
+			b.flip += 0.035;
+			if (b.y > 1.06) { b.y = -0.06; b.x = Math.random(); }
+			const x = b.x * W + Math.sin(b.flip * 0.5) * 24 + mx * 30 * b.depth;
+			const y = b.y * H;
+			cctx.save();
+			cctx.translate(x, y);
+			cctx.rotate(b.r);
+			cctx.scale(1, Math.cos(b.flip));
+			cctx.globalAlpha = 0.3 + 0.6 * b.depth;
+			cctx.fillStyle = b.petal ? '#f0c64a' : b.c;
+			if (b.petal) {
+				cctx.beginPath();
+				cctx.ellipse(0, 0, b.s * 0.45, b.s * 0.9, 0, 0, Math.PI * 2);
+				cctx.fill();
+			} else {
+				cctx.fillRect(-b.s / 2, -b.s * 0.3, b.s, b.s * 0.6);
+			}
+			cctx.restore();
+		}
+	}
+
+	// ---------- scroll + helix
+	let target = 0, cur = 0;
+	function measure() {
+		const r = scene.getBoundingClientRect();
+		target = clamp(-r.top / (scene.offsetHeight - innerHeight));
+	}
+	addEventListener('scroll', measure, { passive: true });
+	addEventListener('resize', measure);
+	measure();
+
+	let mx = 0, my = 0, smx = 0, smy = 0;
+	addEventListener('pointermove', (e) => {
+		mx = e.clientX / innerWidth - 0.5;
+		my = e.clientY / innerHeight - 0.5;
+	});
+
+	const prevF = new Array(N).fill(0);
+	let lastIdx = -1;
+
+	cards.forEach((c, i) => {
+		c.addEventListener('click', () => {
+			const y = scene.offsetTop + ((i + 1.15) / (N + 0.15)) * (scene.offsetHeight - innerHeight);
+			scrollTo({ top: y, behavior: 'smooth' });
+		});
+	});
+
+	function frame(now: number) {
+		cur += (target - cur) * 0.085;
+		if (Math.abs(target - cur) < 0.0001) cur = target;
+		smx += (mx - smx) * 0.06;
+		smy += (my - smy) * 0.06;
+
+		drawConfetti(smx);
+		dctx.clearRect(0, 0, W, H);
+		const reveal = drawIntro(now);
+		fig.style.setProperty('--reveal', reveal.toFixed(3));
+
+		stage.style.setProperty('--p', cur.toFixed(4));
+		helix.style.transform = `rotateX(${smy * -6}deg) rotateY(${smx * 10}deg)`;
+
+		const s = -1.15 + cur * (N + 0.15);
+		const R = Math.min(W * 0.4, 540);
+		const step = 72; // degrees between cards
+		const vh = H / 100;
+		const ready = reveal > 0.6;
+
+		cards.forEach((c, i) => {
+			const d = i - s;
+			const th = d * step;
+			const y = d * 24 * vh + Math.sin(now * 0.001 + i) * 6;
+			const f = clamp(1 - Math.abs(d));
+			const o = ready ? clamp(1.7 - Math.abs(d) * 0.5) : 0;
+			c.style.transform = `translate(-50%, -50%) translate3d(0, ${y}px, 0) rotateY(${th}deg) translateZ(${R}px) rotateY(${-th * 0.8}deg) scale(${0.8 + f * 0.15})`;
+			c.style.setProperty('--o', o.toFixed(3));
+			const m = range(f, 0.25, 0.9);
+			c.style.setProperty('--m', m.toFixed(3));
+			c.classList.toggle('front', f > 0.82);
+			c.style.visibility = o <= 0.01 ? 'hidden' : 'visible';
+
+			// dust: assembling when moving toward the front, blowing away when leaving
+			if (ready) {
+				const df = f - prevF[i];
+				if (Math.abs(df) > 0.0015 && f > 0.03 && f < 0.97) {
+					const r = c.getBoundingClientRect();
+					emit(r, Math.min(70, Math.ceil(Math.abs(df) * 2600)), df > 0 ? 0 : 1);
+				} else if (f > 0.97 && Math.random() < 0.6) {
+					emit(c.getBoundingClientRect(), 2, 2);
+				}
+			}
+			prevF[i] = f;
+		});
+
+		const idx = clamp(Math.round(s), 0, N - 1);
+		if (idx !== lastIdx) {
+			lastIdx = idx;
+			nowEl.textContent = String(idx + 1).padStart(2, '0');
+			nowTitle.textContent = titles[idx];
+		}
+
+		// draw dust
+		const sr = stage.getBoundingClientRect();
+		for (let k = dots.length - 1; k >= 0; k--) {
+			const p = dots[k];
+			p.life++;
+			const t = p.life / p.max;
+			let a: number;
+			if (p.mode === 0) {
+				const e = ease(t);
+				p.x += (p.tx - p.x) * 0.12;
+				p.y += (p.ty - p.y) * 0.12;
+				a = 0.3 + 0.7 * e;
+			} else if (p.mode === 1) {
+				p.vx *= 0.985;
+				p.vy -= 0.02;
+				p.x += p.vx + Math.sin(p.life * 0.15) * 0.6;
+				p.y += p.vy;
+				a = 1 - t;
+			} else {
+				p.x += p.vx;
+				p.y += p.vy;
+				a = Math.sin(t * Math.PI) * 0.8;
+			}
+			dctx.fillStyle = `rgba(${p.c},${a})`;
+			dctx.fillRect(p.x - sr.left, p.y - sr.top, p.s, p.s);
+			if (p.life >= p.max) dots.splice(k, 1);
+		}
+		if (dots.length > 6000) dots.splice(0, dots.length - 6000);
+
+		requestAnimationFrame(frame);
+	}
+	requestAnimationFrame(frame);
+</script>
