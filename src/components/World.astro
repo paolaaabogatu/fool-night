@@ -1,0 +1,147 @@
+---
+const cards = [
+	{
+		k: '暗',
+		t: 'Cerul închis',
+		d: 'De un secol, norii n-au mai lăsat soarele să treacă. Orașele trăiesc în penumbră, iar lumina a devenit cea mai scumpă resursă.',
+		c: '#8fa8ff',
+	},
+	{
+		k: '花',
+		t: 'Spiriflorii',
+		d: 'Oamenii aflați aproape de final pot alege să devină plante uriașe care produc energie. Un ultim dar. Sau un ultim sacrificiu.',
+		c: '#ff3d7f',
+	},
+	{
+		k: '声',
+		t: 'Cei care aud',
+		d: 'Unii oameni aud ce rămâne din sufletele dinăuntrul florilor. Secrete, regrete și adevăruri pe care nimeni nu voia să le afle.',
+		c: '#7fffd4',
+	},
+];
+---
+
+<section class="world" id="lume">
+	<p class="section-label reveal">LUMEA</p>
+	<h2 class="reveal" style="--d:.1s">O lume care supraviețuiește<br />din cei care pleacă.</h2>
+	<div class="cards">
+		{cards.map((c, i) => (
+			<article class="card reveal" style={`--c:${c.c};--d:${0.15 + i * 0.15}s`} data-hover>
+				<div class="inner">
+					<span class="k">{c.k}</span>
+					<h3>{c.t}</h3>
+					<p>{c.d}</p>
+					<i class="shine" />
+				</div>
+			</article>
+		))}
+	</div>
+</section>
+
+<style>
+	.world {
+		position: relative;
+		padding: 18vh 6vw;
+		background:
+			radial-gradient(ellipse at 50% 0%, rgba(127, 255, 212, 0.08), transparent 60%),
+			linear-gradient(#03040a, #0a0e1a);
+		text-align: center;
+	}
+
+	.world h2 {
+		font-family: var(--jp);
+		font-weight: 800;
+		font-size: clamp(2rem, 5vw, 4rem);
+		margin: 0.6rem 0 4rem;
+		line-height: 1.2;
+	}
+
+	.cards {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 2rem;
+		max-width: 1200px;
+		margin: 0 auto;
+		perspective: 1000px;
+	}
+
+	.card .inner {
+		position: relative;
+		height: 100%;
+		padding: 2.6rem 2rem 2.2rem;
+		text-align: left;
+		background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01));
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		border-top: 2px solid var(--c);
+		clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+		transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+		transition: transform 0.15s ease-out;
+		overflow: hidden;
+	}
+
+	.k {
+		position: absolute;
+		right: 1rem;
+		top: 0.2rem;
+		font-family: var(--jp);
+		font-weight: 800;
+		font-size: 7rem;
+		color: transparent;
+		-webkit-text-stroke: 1px var(--c);
+		opacity: 0.35;
+		transition: opacity 0.4s, transform 0.4s;
+	}
+
+	.card:hover .k {
+		opacity: 0.9;
+		transform: scale(1.1) rotate(-6deg);
+		text-shadow: 0 0 30px var(--c);
+	}
+
+	.card h3 {
+		font-family: var(--title);
+		font-weight: 400;
+		font-size: 2.2rem;
+		letter-spacing: 0.06em;
+		margin: 3rem 0 0.8rem;
+		color: var(--c);
+	}
+
+	.card p {
+		color: var(--muted);
+		line-height: 1.7;
+		margin: 0;
+	}
+
+	.shine {
+		position: absolute;
+		inset: 0;
+		background: radial-gradient(circle at var(--sx, 50%) var(--sy, 50%), rgba(255, 255, 255, 0.18), transparent 45%);
+		opacity: 0;
+		transition: opacity 0.3s;
+		pointer-events: none;
+	}
+
+	.card:hover .shine {
+		opacity: 1;
+	}
+</style>
+
+<script>
+	document.querySelectorAll<HTMLElement>('.world .card').forEach((card) => {
+		const inner = card.querySelector('.inner') as HTMLElement;
+		card.addEventListener('pointermove', (e) => {
+			const r = card.getBoundingClientRect();
+			const x = (e.clientX - r.left) / r.width;
+			const y = (e.clientY - r.top) / r.height;
+			inner.style.setProperty('--ry', `${(x - 0.5) * 18}deg`);
+			inner.style.setProperty('--rx', `${(0.5 - y) * 14}deg`);
+			inner.style.setProperty('--sx', `${x * 100}%`);
+			inner.style.setProperty('--sy', `${y * 100}%`);
+		});
+		card.addEventListener('pointerleave', () => {
+			inner.style.setProperty('--rx', '0deg');
+			inner.style.setProperty('--ry', '0deg');
+		});
+	});
+</script>
