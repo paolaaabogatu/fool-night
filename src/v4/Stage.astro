@@ -1,5 +1,5 @@
 ---
-// Portfolio content. Everything in [brackets] is a placeholder for Paola to fill in.
+// Portfolio content (copy provided by Paola, December 2026).
 type Chapter = { code: string; label: string; kanji: string; pos: string; short: string };
 const chapters: Chapter[] = [
 	{ code: '01', label: 'The Human', kanji: '人', pos: '55% 28%', short: 'About me' },
@@ -11,34 +11,33 @@ const chapters: Chapter[] = [
 ];
 
 const timeline = [
-	{ when: '[20XX — present]', role: '[Role]', where: '[Company]', what: '[What you built and the impact it had.]' },
-	{ when: '[20XX — 20XX]', role: '[Role]', where: '[Company]', what: '[Projects, technologies, responsibilities.]' },
-	{ when: '[20XX — 20XX]', role: '[Role]', where: '[Company]', what: '[Your first step into the industry.]' },
+	{ when: 'Jan 2026 — present', role: 'Full-Stack Dev / Tech BA', where: 'FintechOS', what: 'I build digital banking flows, fix complex issues and guide technical decisions.' },
+	{ when: 'Sep 2022 — Jan 2026', role: 'Full-Stack Dev / Team Lead', where: 'IV Future', what: 'Led six developers and built banking and e-commerce applications.' },
+	{ when: '2021 — 2022', role: 'Front-End Developer', where: 'Nenos Software', what: 'Built reusable React interfaces and worked with product owners.' },
 ];
 
 const skills = [
-	{ group: 'Frontend', items: ['Astro', 'TypeScript', 'React', 'Tailwind CSS'] },
-	{ group: 'Motion & visual', items: ['GSAP', 'ScrollTrigger', 'Three.js', 'SVG', 'CSS shaders'] },
-	{ group: 'Engineering', items: ['Architecture', 'Design systems', 'Performance', 'Accessibility', 'Cloudflare Pages'] },
+	{ group: 'Development', items: ['React', 'TypeScript', 'JavaScript', 'Astro', 'NestJS', 'SQL'] },
+	{ group: 'Fintech & systems', items: ['FintechOS', 'KYC / AML', 'Loan Origination', 'REST APIs', 'Onfido', 'Keycloak'] },
+	{ group: 'Design & delivery', items: ['Figma', 'Expo', 'Cloudflare', 'Architecture', 'Technical analysis', 'Team leadership'] },
 ];
 
 const projects = [
-	{ name: 'Readar', tag: 'Astro · [stack]', what: '[One sentence on what Readar does and who it is for.]', link: '#' },
-	{ name: 'Tempokai', tag: '[stack]', what: '[One sentence on Tempokai and its identity.]', link: '#' },
-	{ name: '[Personal project]', tag: '[stack]', what: '[Short description.]', link: '#' },
+	{ name: 'Readar', tag: 'Astro · Expo · TypeScript', what: 'My own reading app, from the first design to the mobile experience.', link: 'https://readar.online' },
+	// TODO: Paola to confirm this URL before publishing
+	{ name: 'Tempokai', tag: 'Astro · Cloudflare', what: 'A personal web project where I explore design and development.', link: 'https://tempokai.com' },
 ];
 
 const knowledge = [
-	{ k: 'Education', v: '[University / degree · years]' },
-	{ k: 'Research', v: '[Paper, topic or research area]' },
-	{ k: 'Leadership', v: '[Teams led, initiatives]' },
-	{ k: 'Trainer', v: '[Courses, workshops, people trained]' },
+	{ k: 'Education', v: 'BSc Computer Science · MSc Management (ongoing)' },
+	{ k: 'Research', v: 'Micromanagement and employee performance in IT' },
+	{ k: 'Leadership', v: 'Led 6 developers; mentor and support colleagues' },
+	{ k: 'Trainer', v: 'React.js courses · beginner and intermediate' },
 ];
 
+// GitHub and LinkedIn are hidden until Paola sends the links: add them to this list.
 const contact = [
-	{ k: 'Email', v: '[your email]', href: 'mailto:[email]' },
-	{ k: 'GitHub', v: 'github.com/[user]', href: 'https://github.com/' },
-	{ k: 'LinkedIn', v: 'linkedin.com/in/[user]', href: 'https://www.linkedin.com/' },
+	{ k: 'Email', v: 'paolabogatu@gmail.com', href: 'mailto:paolabogatu@gmail.com' },
 ];
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -79,12 +78,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
 								<div>
 									{i === 0 && (
 										<div class="sec">
-											<p class="lead">Technology is my medium. Creativity is my language.</p>
-											<p class="body">[A few lines about you: who you are, what drives you, how you blend art and technology, and the kind of experiences you love to build.]</p>
+											<p class="lead">I build. I lead. I help people grow.</p>
+											<p class="body">I’m a software engineer who enjoys figuring things out and helping others do the same. I build my own apps, love design and care about how software feels to use.</p>
 											<dl>
-												<div><dt>ROLE</dt><dd>Creative Technologist</dd></div>
-												<div><dt>FOCUS</dt><dd>Logic × Emotion</dd></div>
-												<div><dt>BASED IN</dt><dd>[City]</dd></div>
+												<div><dt>ROLE</dt><dd>Software Engineer</dd></div>
+												<div><dt>FOCUS</dt><dd>Code, design, people</dd></div>
+												<div><dt>BASED IN</dt><dd>Galați, Romania</dd></div>
 											</dl>
 										</div>
 									)}
@@ -113,7 +112,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 										<ul class="projects">
 											{projects.map((p) => (
 												<li>
-													<a href={p.link}>
+													<a href={p.link} target="_blank" rel="noopener">
 														<span class="pname">{p.name}</span>
 														<span class="ptag">{p.tag}</span>
 														<span class="pwhat">{p.what}</span>
@@ -153,7 +152,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		<header class="top">
 			<div>
 				<p class="brand">PAOLA BOGATU</p>
-				<p class="quote">Even in a world built of code,<br /><em>something human must bloom.</em></p>
+				<p class="quote">I like making things.<br /><em>Some of them are software.</em></p>
 			</div>
 			<div class="counter">
 				<span class="now">01</span><span class="of">/ {pad(chapters.length)}</span>
@@ -166,7 +165,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	</div>
 </section>
 
-<footer class="foot">© 2026 Paola Bogatu · Creative Technologist &amp; Software Engineer</footer>
+<footer class="foot">© 2026 Paola Bogatu · Software Engineer</footer>
 
 <style>
 	.scene {

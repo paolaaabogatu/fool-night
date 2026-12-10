@@ -4,8 +4,8 @@ interface Props {
 	description?: string;
 }
 const {
-	title = 'Paola Bogatu — Creative Technologist & Software Engineer',
-	description = 'Paola Bogatu is a Creative Technologist & Software Engineer building digital experiences at the intersection of logic, creativity and human emotion.',
+	title = 'Paola Bogatu — Software Engineer',
+	description = 'Paola Bogatu is a full-stack software engineer from Galați, Romania. She builds banking and product experiences, leads teams, teaches React and makes her own apps.',
 } = Astro.props;
 
 // Set `site` in astro.config.mjs to the real domain so these become absolute URLs.
@@ -16,10 +16,11 @@ const person = {
 	'@context': 'https://schema.org',
 	'@type': 'Person',
 	name: 'Paola Bogatu',
-	jobTitle: 'Creative Technologist & Software Engineer',
+	jobTitle: 'Software Engineer',
 	description,
 	...(site ? { url: site.href } : {}),
-	knowsAbout: ['Software engineering', 'Creative coding', 'Astro', 'TypeScript', 'React', 'GSAP', 'Three.js', 'UI design'],
+	knowsAbout: ['Software engineering', 'React', 'TypeScript', 'Astro', 'NestJS', 'Fintech', 'Team leadership', 'UI design'],
+	address: { '@type': 'PostalAddress', addressLocality: 'Galați', addressCountry: 'RO' },
 };
 ---
 
@@ -32,7 +33,7 @@ const person = {
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<meta name="author" content="Paola Bogatu" />
-		<meta name="keywords" content="Paola Bogatu, creative technologist, software engineer, frontend developer, creative developer, portfolio, Astro, TypeScript, React, GSAP, Three.js" />
+		<meta name="keywords" content="Paola Bogatu, software engineer, full-stack developer, React developer, fintech, team lead, Galați, Romania, portfolio, Readar" />
 		<meta name="robots" content="index, follow" />
 		<meta name="theme-color" content="#120b06" />
 		<meta name="color-scheme" content="dark" />
