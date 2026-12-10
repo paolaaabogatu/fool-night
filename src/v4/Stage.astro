@@ -154,6 +154,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 			<div>
 				<p class="brand">PAOLA BOGATU</p>
 				<p class="sub">// CREATIVE TECHNOLOGIST &amp; SOFTWARE ENGINEER</p>
+				<p class="quote">Even in a world built of code,<br /><em>something human must bloom.</em></p>
 			</div>
 			<div class="counter">
 				<span class="now">01</span><span class="of">/ {pad(chapters.length)}</span>
@@ -164,11 +165,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		<div class="progress" aria-hidden="true"><i></i></div>
 		<p class="hint">SCROLL ↓ OPEN THE CHAPTERS</p>
 	</div>
-</section>
-
-<section class="finale">
-	<p class="fin">Even in a world built of code,<br /><em>something human must bloom.</em></p>
-	<p class="sign">— Paola Bogatu</p>
 </section>
 
 <footer class="foot">© 2026 Paola Bogatu · Creative Technologist &amp; Software Engineer</footer>
@@ -950,6 +946,26 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		font-size: 0.8rem;
 		letter-spacing: 0.3em;
 		color: var(--holo);
+	}
+
+	.quote {
+		margin: 1.1rem 0 0;
+		max-width: 320px;
+		font-family: var(--jp);
+		font-weight: 800;
+		font-size: 1rem;
+		line-height: 1.35;
+		color: #f5ead8;
+	}
+
+	.quote em {
+		font-style: normal;
+		background: linear-gradient(90deg, var(--holo), #fff2da, #6fe3ff, var(--holo));
+		background-size: 300% 100%;
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+		animation: shimmer 7s linear infinite;
 	}
 
 	.foot {
