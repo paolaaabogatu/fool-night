@@ -5,7 +5,7 @@ interface Props {
 }
 const {
 	title = 'Paola Bogatu — Software Engineer',
-	description = 'Paola Bogatu is a full-stack software engineer from Galați, Romania. She builds banking and product experiences, leads teams, teaches React and makes her own apps.',
+	description = 'Paola Bogatu is a full-stack software engineer from Galați, Romania. She builds digital banking products and her own apps, with a love for design.',
 } = Astro.props;
 
 // Set `site` in astro.config.mjs to the real domain so these become absolute URLs.
@@ -19,7 +19,7 @@ const person = {
 	jobTitle: 'Software Engineer',
 	description,
 	...(site ? { url: site.href } : {}),
-	knowsAbout: ['Software engineering', 'React', 'TypeScript', 'Astro', 'NestJS', 'Fintech', 'Team leadership', 'UI design'],
+	knowsAbout: ['Software engineering', 'React', 'TypeScript', 'Astro', 'NestJS', 'Next.js', 'React Native', 'Fintech', 'UI design'],
 	address: { '@type': 'PostalAddress', addressLocality: 'Galați', addressCountry: 'RO' },
 };
 ---
@@ -33,7 +33,7 @@ const person = {
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<meta name="author" content="Paola Bogatu" />
-		<meta name="keywords" content="Paola Bogatu, software engineer, full-stack developer, React developer, fintech, team lead, Galați, Romania, portfolio, Readar" />
+		<meta name="keywords" content="Paola Bogatu, software engineer, full-stack developer, React developer, Next.js, React Native, fintech, Galați, Romania, portfolio, Readar" />
 		<meta name="robots" content="index, follow" />
 		<meta name="theme-color" content="#120b06" />
 		<meta name="color-scheme" content="dark" />
