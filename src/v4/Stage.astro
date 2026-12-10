@@ -1278,8 +1278,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
 			const th = d * step;
 			const y = d * 24 * vh + Math.sin(now * 0.001 + i) * 6;
 			const f = clamp(1 - Math.abs(d));
+			// never let the open card grow taller than the screen (small laptops, phones)
+			let sc = 0.72 + f * 0.26;
+			if (f > 0.5) {
+				const persp = 1500 / (1500 - R);
+				sc = Math.min(sc, (H * 0.86) / (c.offsetHeight * persp));
+			}
 			const o = ready ? clamp(1.7 - Math.abs(d) * 0.5) : 0;
-			c.style.transform = `translate(-50%, -50%) translate3d(0, ${y}px, 0) rotateY(${th}deg) translateZ(${R}px) rotateY(${-th * 0.8}deg) scale(${0.72 + f * 0.26})`;
+			c.style.transform = `translate(-50%, -50%) translate3d(0, ${y}px, 0) rotateY(${th}deg) translateZ(${R}px) rotateY(${-th * 0.8}deg) scale(${sc})`;
 			c.style.setProperty('--o', o.toFixed(3));
 			const m = range(f, 0.25, 0.9);
 			c.style.setProperty('--m', m.toFixed(3));
