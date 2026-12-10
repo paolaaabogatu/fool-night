@@ -153,7 +153,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		<header class="top">
 			<div>
 				<p class="brand">PAOLA BOGATU</p>
-				<p class="sub">// CREATIVE TECHNOLOGIST &amp; SOFTWARE ENGINEER</p>
 				<p class="quote">Even in a world built of code,<br /><em>something human must bloom.</em></p>
 			</div>
 			<div class="counter">
@@ -949,13 +948,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	}
 
 	.quote {
-		margin: 1.1rem 0 0;
-		max-width: 320px;
-		font-family: var(--jp);
-		font-weight: 800;
-		font-size: 1rem;
-		line-height: 1.35;
-		color: #f5ead8;
+		margin: 0.45rem 0 0;
+		max-width: 340px;
+		font-family: var(--mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.14em;
+		line-height: 1.6;
+		text-transform: uppercase;
+		color: var(--holo);
 	}
 
 	.quote em {
@@ -1001,7 +1001,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		.top { padding: 1rem; gap: 1rem; }
 		.brand { font-size: 1.6rem; }
 		.sub { font-size: 0.6rem; }
-		.top .quote { font-size: 0.85rem; max-width: 240px; margin-top: 0.7rem; }
+		.top .quote { font-size: 0.6rem; max-width: 230px; }
 		.counter { white-space: nowrap; flex-shrink: 0; }
 		.now { font-size: 2.2rem; }
 		.now-title { font-size: 0.6rem; }

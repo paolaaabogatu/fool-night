@@ -1,8 +1,26 @@
 ---
 interface Props {
 	title?: string;
+	description?: string;
 }
-const { title = 'Paola Bogatu — Creative Technologist & Software Engineer' } = Astro.props;
+const {
+	title = 'Paola Bogatu — Creative Technologist & Software Engineer',
+	description = 'Paola Bogatu is a Creative Technologist & Software Engineer building digital experiences at the intersection of logic, creativity and human emotion.',
+} = Astro.props;
+
+// Set `site` in astro.config.mjs to the real domain so these become absolute URLs.
+const site = Astro.site;
+const canonical = site ? new URL(Astro.url.pathname, site).href : undefined;
+const ogImage = site ? new URL('/img/og.jpg', site).href : '/img/og.jpg';
+const person = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: 'Paola Bogatu',
+	jobTitle: 'Creative Technologist & Software Engineer',
+	description,
+	...(site ? { url: site.href } : {}),
+	knowsAbout: ['Software engineering', 'Creative coding', 'Astro', 'TypeScript', 'React', 'GSAP', 'Three.js', 'UI design'],
+};
 ---
 
 <!doctype html>
@@ -10,16 +28,44 @@ const { title = 'Paola Bogatu — Creative Technologist & Software Engineer' } =
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content="Paola Bogatu, Creative Technologist & Software Engineer. I build digital experiences at the intersection of logic, creativity and human emotion." />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="author" content="Paola Bogatu" />
+		<meta name="keywords" content="Paola Bogatu, creative technologist, software engineer, frontend developer, creative developer, portfolio, Astro, TypeScript, React, GSAP, Three.js" />
+		<meta name="robots" content="index, follow" />
+		<meta name="theme-color" content="#120b06" />
+		<meta name="color-scheme" content="dark" />
+		{canonical && <link rel="canonical" href={canonical} />}
+
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+		<!-- Open Graph -->
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Paola Bogatu" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Illustrated portrait half hidden under flowers, warm sepia tones" />
+		<meta property="og:locale" content="en_US" />
+		{canonical && <meta property="og:url" content={canonical} />}
+
+		<!-- Twitter / X -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+
+		<script type="application/ld+json" set:html={JSON.stringify(person)} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
 			href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Shippori+Mincho:wght@500;800&family=Share+Tech+Mono&family=Inter:wght@300;400;600&display=swap"
 			rel="stylesheet"
 		/>
-		<title>{title}</title>
 	</head>
 	<body>
 		<div class="cursor" aria-hidden="true"><i></i></div>
