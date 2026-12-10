@@ -172,7 +172,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <style>
 	.scene {
 		position: relative;
-		height: calc(100vh + var(--n) * 75vh);
+		height: calc(100vh + var(--n) * 120vh);
 	}
 
 	.stage {
@@ -968,6 +968,19 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		animation: shimmer 7s linear infinite;
 	}
 
+	:global(html) {
+		scroll-snap-type: y proximity;
+	}
+
+	.scene :global(.snap) {
+		position: absolute;
+		left: 0;
+		width: 1px;
+		height: 1px;
+		scroll-snap-align: start;
+		pointer-events: none;
+	}
+
 	.foot {
 		padding: 2rem;
 		text-align: center;
@@ -985,7 +998,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		.card { width: 240px; }
 		.thumb { height: 90px; }
 		.bigword { font-size: 22vh; }
-		.top { padding: 1rem; }
+		.top { padding: 1rem; gap: 1rem; }
+		.brand { font-size: 1.6rem; }
+		.sub { font-size: 0.6rem; }
+		.top .quote { font-size: 0.85rem; max-width: 240px; margin-top: 0.7rem; }
+		.counter { white-space: nowrap; flex-shrink: 0; }
+		.now { font-size: 2.2rem; }
+		.now-title { font-size: 0.6rem; }
+		.hint { font-size: 0.6rem; white-space: nowrap; }
 		.kanji { display: none; }
 	}
 </style>
@@ -1188,6 +1208,34 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	}
 	addEventListener('scroll', measure, { passive: true });
 	addEventListener('resize', measure);
+
+	// Each card gets an equal slice of the scroll. In the first part of the slice the
+	// spiral turns to bring the card forward; for the rest it holds still so it can be read.
+	const MOVE = 0.45;
+	const smooth = (t: number) => t * t * (3 - 2 * t);
+	function cardPos(p: number) {
+		const g = clamp(p) * N;
+		const j = Math.min(N - 1, Math.floor(g));
+		const t = g - j;
+		const from = j === 0 ? -1.15 : j - 1;
+		return from + (j - from) * smooth(clamp(t / MOVE));
+	}
+	// scroll fraction where card i sits in the middle of its hold
+	const holdAt = (i: number) => (i + MOVE + (1 - MOVE) / 2) / N;
+
+	// Invisible snap points so the page gently settles on each card
+	const snaps = Array.from({ length: N }, () => {
+		const el = document.createElement('i');
+		el.className = 'snap';
+		scene.appendChild(el);
+		return el;
+	});
+	function placeSnaps() {
+		const span = scene.offsetHeight - innerHeight;
+		snaps.forEach((el, i) => (el.style.top = `${holdAt(i) * span}px`));
+	}
+	placeSnaps();
+	addEventListener('resize', placeSnaps);
 	measure();
 
 	let mx = 0, my = 0, smx = 0, smy = 0;
@@ -1202,13 +1250,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	cards.forEach((c, i) => {
 		c.addEventListener('click', (e) => {
 			if ((e.target as HTMLElement).closest('a')) return;
-			const y = scene.offsetTop + ((i + 1.15) / (N + 0.15)) * (scene.offsetHeight - innerHeight);
+			const y = scene.offsetTop + holdAt(i) * (scene.offsetHeight - innerHeight);
 			scrollTo({ top: y, behavior: 'smooth' });
 		});
 	});
 
 	function frame(now: number) {
-		cur += (target - cur) * 0.085;
+		cur += (target - cur) * 0.07;
 		if (Math.abs(target - cur) < 0.0001) cur = target;
 		smx += (mx - smx) * 0.06;
 		smy += (my - smy) * 0.06;
@@ -1222,7 +1270,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		stage.style.setProperty('--p', cur.toFixed(4));
 		helix.style.transform = `rotateX(${smy * -6}deg) rotateY(${smx * 10}deg)`;
 
-		const s = -1.15 + cur * (N + 0.15);
+		const s = cardPos(cur);
 		const R = Math.min(W * 0.34, 420);
 		const step = 72; // degrees between cards
 		const vh = H / 100;
