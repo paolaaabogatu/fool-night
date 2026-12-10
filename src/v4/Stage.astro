@@ -11,9 +11,9 @@ const chapters: Chapter[] = [
 ];
 
 const timeline = [
-	{ when: '[20XX — prezent]', role: '[Rol]', where: '[Companie]', what: '[Ce ai construit și ce impact a avut.]' },
-	{ when: '[20XX — 20XX]', role: '[Rol]', where: '[Companie]', what: '[Proiecte, tehnologii, responsabilități.]' },
-	{ when: '[20XX — 20XX]', role: '[Rol]', where: '[Companie]', what: '[Primul pas în industrie.]' },
+	{ when: '[20XX — present]', role: '[Role]', where: '[Company]', what: '[What you built and the impact it had.]' },
+	{ when: '[20XX — 20XX]', role: '[Role]', where: '[Company]', what: '[Projects, technologies, responsibilities.]' },
+	{ when: '[20XX — 20XX]', role: '[Role]', where: '[Company]', what: '[Your first step into the industry.]' },
 ];
 
 const skills = [
@@ -23,20 +23,20 @@ const skills = [
 ];
 
 const projects = [
-	{ name: 'Readar', tag: 'Astro · [stack]', what: '[O propoziție despre ce face Readar și pentru cine.]', link: '#' },
-	{ name: 'Tempokai', tag: '[stack]', what: '[O propoziție despre Tempokai și identitatea lui.]', link: '#' },
-	{ name: '[Proiect personal]', tag: '[stack]', what: '[Descriere scurtă.]', link: '#' },
+	{ name: 'Readar', tag: 'Astro · [stack]', what: '[One sentence on what Readar does and who it is for.]', link: '#' },
+	{ name: 'Tempokai', tag: '[stack]', what: '[One sentence on Tempokai and its identity.]', link: '#' },
+	{ name: '[Personal project]', tag: '[stack]', what: '[Short description.]', link: '#' },
 ];
 
 const knowledge = [
-	{ k: 'Educație', v: '[Facultate / specializare · ani]' },
-	{ k: 'Cercetare', v: '[Lucrare, temă sau domeniu de cercetare]' },
-	{ k: 'Leadership', v: '[Echipe conduse, inițiative]' },
-	{ k: 'Trainer', v: '[Cursuri, workshop-uri, câți oameni ai format]' },
+	{ k: 'Education', v: '[University / degree · years]' },
+	{ k: 'Research', v: '[Paper, topic or research area]' },
+	{ k: 'Leadership', v: '[Teams led, initiatives]' },
+	{ k: 'Trainer', v: '[Courses, workshops, people trained]' },
 ];
 
 const contact = [
-	{ k: 'Email', v: '[email-ul tău]', href: 'mailto:[email]' },
+	{ k: 'Email', v: '[your email]', href: 'mailto:[email]' },
 	{ k: 'GitHub', v: 'github.com/[user]', href: 'https://github.com/' },
 	{ k: 'LinkedIn', v: 'linkedin.com/in/[user]', href: 'https://www.linkedin.com/' },
 ];
@@ -60,7 +60,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		<div class="world">
 			<div class="helix">
 				<div class="fig">
-					<img class="base" src="/img/hero.jpg" alt="Ilustrație: portret pe jumătate ascuns sub flori, cu confetti în jur" />
+					<img class="base" src="/img/hero.jpg" alt="Illustration: a portrait half hidden under flowers, with falling confetti" />
 					<img class="scan" src="/img/hero.jpg" alt="" aria-hidden="true" />
 					<div class="shaft" aria-hidden="true"></div>
 					<div class="scanline" aria-hidden="true"></div>
@@ -80,11 +80,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
 									{i === 0 && (
 										<div class="sec">
 											<p class="lead">Technology is my medium. Creativity is my language.</p>
-											<p class="body">[Câteva rânduri despre tine: cine ești, ce te motivează, cum îmbini arta cu tehnologia și ce fel de experiențe îți place să construiești.]</p>
+											<p class="body">[A few lines about you: who you are, what drives you, how you blend art and technology, and the kind of experiences you love to build.]</p>
 											<dl>
-												<div><dt>ROL</dt><dd>Creative Technologist</dd></div>
+												<div><dt>ROLE</dt><dd>Creative Technologist</dd></div>
 												<div><dt>FOCUS</dt><dd>Logic × Emotion</dd></div>
-												<div><dt>BAZĂ</dt><dd>[Oraș]</dd></div>
+												<div><dt>BASED IN</dt><dd>[City]</dd></div>
 											</dl>
 										</div>
 									)}
@@ -136,7 +136,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 													<div><dt>{x.k.toUpperCase()}</dt><dd><a href={x.href}>{x.v}</a></dd></div>
 												))}
 											</dl>
-											<a class="cv" href="/cv.pdf" download>Descarcă CV-ul ↓</a>
+											<a class="cv" href="/cv.pdf" download>Download CV ↓</a>
 										</div>
 									)}
 								</div>
@@ -169,7 +169,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		</header>
 
 		<div class="progress" aria-hidden="true"><i></i></div>
-		<p class="hint">SCROLL ↓ DESCHIDE CAPITOLELE</p>
+		<p class="hint">SCROLL ↓ OPEN THE CHAPTERS</p>
 	</div>
 </section>
 
