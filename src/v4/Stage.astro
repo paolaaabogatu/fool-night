@@ -1082,13 +1082,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		introStart = performance.now();
 	}
 
+	// A single loader: the PB preloader. When it lifts, the portrait just fades in
+	// (the old dust-assembly intro is kept in buildIntro but no longer used).
 	function startIntro() {
-		try {
-			buildIntro();
-		} catch {
-			introStart = performance.now() - INTRO_MS;
-		}
+		introPx = [];
+		introStart = performance.now() - INTRO_MS * 0.7;
 	}
+	void buildIntro;
 	// Preloader: counts up while the portrait loads, then hands over to the dust intro
 	const pl = document.querySelector('.preloader') as HTMLElement;
 	const plCount = pl.querySelector('.pl-count span') as HTMLElement;
