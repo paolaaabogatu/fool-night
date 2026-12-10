@@ -10,16 +10,20 @@ const chapters: Chapter[] = [
 	{ code: '06', label: 'The Connection', kanji: '縁', pos: '88% 12%', short: 'Contact' },
 ];
 
-const timeline = [
-	{ when: 'Jan 2026 — present', role: 'Digital Developer', where: 'FintechOS', what: 'I build digital banking flows, fix complex issues and guide technical decisions.' },
+const timeline: { when: string; role: string; where: string; what?: string }[] = [
+	{ when: 'Jan 2026 — present', role: 'Digital Developer', where: 'FintechOS', what: 'Digital onboarding journeys for ProCredit Kosovo & Moldova: integrations, SQL reporting and root-cause debugging.' },
 	{ when: 'Sep 2022 — Jan 2026', role: 'Full-Stack Developer', where: 'IV Future', what: 'Built Shopify e-commerce stores and an app for PEP (politically exposed persons) screening.' },
 	{ when: '2021 — 2022', role: 'Front-End Developer', where: 'Nenos Software', what: 'Built reusable React interfaces and worked with product owners.' },
+	{ when: 'Feb — Nov 2020', role: 'Software Developer Trainee', where: 'NAPA', what: 'Product features in C# and Fortran.' },
+	{ when: '2019 — 2020', role: 'DevOps Trainee', where: 'NAPA', what: 'AWS AppStream environments, Auth0 and licensing.' },
+	{ when: '2018 — 2019', role: 'Software Trainee', where: 'Crystal System', what: 'SAP ABAP and the Appian platform.' },
 ];
 
 const skills = [
-	{ group: 'Development', items: ['React', 'Next.js', 'React Native', 'TypeScript', 'JavaScript', 'Astro', 'NestJS', 'Shopify', 'SQL'] },
-	{ group: 'Fintech & systems', items: ['FintechOS', 'KYC / AML', 'REST APIs', 'Onfido', 'Keycloak'] },
-	{ group: 'Design & delivery', items: ['Figma', 'Expo', 'Cloudflare', 'Architecture', 'Debugging', 'Analytical thinking', 'Technical analysis'] },
+	{ group: 'Development', items: ['React', 'Next.js', 'React Native', 'TypeScript', 'JavaScript', 'NestJS', 'Astro', 'Shopify / Liquid', 'C#', 'SQL'] },
+	{ group: 'Fintech & integrations', items: ['FintechOS', 'Digital Onboarding', 'KYC / AML', 'REST APIs', 'Postman', 'Onfido', 'Keycloak'] },
+	{ group: 'Data & tools', items: ['SQL procedures', 'Dashboards', 'Git', 'Docker', 'AWS', 'CI/CD', 'Jira', 'Figma'] },
+	{ group: 'How I work', items: ['Debugging', 'Analytical thinking', 'Technical analysis', 'Requirements', 'Agile / Scrum'] },
 ];
 
 const projects = [
@@ -29,8 +33,10 @@ const projects = [
 ];
 
 const knowledge = [
-	{ k: 'Education', v: 'BSc Computer Science · MSc Management' },
+	{ k: 'Bachelor’s', v: 'Computer Science · “Dunărea de Jos” University, Galați' },
+	{ k: 'Master’s', v: 'Management Strategies and Policies · “Dunărea de Jos” University' },
 	{ k: 'Master’s thesis', v: 'Micromanagement and employee performance in IT' },
+	{ k: 'Languages', v: 'Romanian (native) · English (professional)' },
 ];
 
 // GitHub and LinkedIn are hidden until Paola sends the links: add them to this list.
@@ -64,7 +70,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 				</div>
 
 				{chapters.map((f, i) => (
-					<article class="card" data-i={i} data-hover tabindex="0">
+					<article class:list={["card", { wide: i === 1 || i === 2 }]} data-i={i} data-hover tabindex="0">
 						<div class="thumb" style={`background-position:${f.pos}`}>
 							<span class="code">CHAPTER {f.code}</span>
 							<span class="k">{f.kanji}</span>
@@ -91,7 +97,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 												<li>
 													<span class="when">{t.when}</span>
 													<b>{t.role}</b> <span class="at">@ {t.where}</span>
-													<p>{t.what}</p>
+													{t.what && <p>{t.what}</p>}
 												</li>
 											))}
 										</ol>
@@ -333,6 +339,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		outline: none;
 		will-change: transform, opacity;
 		cursor: none;
+	}
+
+	.card.wide {
+		width: 480px;
 	}
 
 	.card::before {
@@ -741,7 +751,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		padding: 0 0 0 1rem;
 		border-left: 1px solid rgba(255, 207, 122, 0.4);
 		display: grid;
-		gap: 0.7rem;
+		gap: 0.5rem;
 	}
 
 	.timeline li {
@@ -777,7 +787,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 	.timeline p {
 		margin: 0.15rem 0 0;
-		font-size: 0.8rem;
+		font-size: 0.74rem;
+		line-height: 1.4;
 		color: #c9b89c;
 	}
 
@@ -992,7 +1003,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	}
 
 	@media (max-width: 760px) {
-		.card { width: 240px; }
+		.card, .card.wide { width: min(300px, 82vw); }
 		.thumb { height: 90px; }
 		.bigword { font-size: 22vh; }
 		.top { padding: 1rem; gap: 1rem; }
