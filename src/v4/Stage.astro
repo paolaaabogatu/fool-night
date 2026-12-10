@@ -150,13 +150,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 		<canvas class="dust" aria-hidden="true"></canvas>
 
-		<div class="intro">
-			<h1>Paola<br />Bogatu</h1>
-			<p class="role">Creative Technologist &amp; Software Engineer</p>
-		</div>
-
 		<header class="top">
-			<div></div>
+			<div>
+				<p class="brand">PAOLA BOGATU</p>
+				<p class="sub">// CREATIVE TECHNOLOGIST &amp; SOFTWARE ENGINEER</p>
+			</div>
 			<div class="counter">
 				<span class="now">01</span><span class="of">/ {pad(chapters.length)}</span>
 				<p class="now-title">{chapters[0].label}</p>
@@ -992,7 +990,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const N = cards.length;
 	const titles = cards.map((c) => c.querySelector('h3')!.textContent || '');
-	const intro = scene.querySelector('.intro') as HTMLElement;
 
 	const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 	const range = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
