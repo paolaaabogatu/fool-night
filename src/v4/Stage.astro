@@ -31,8 +31,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		<div class="world">
 			<div class="helix">
 				<div class="fig">
-					<img class="base" src="/img/hero.jpg" alt="Illustration: a portrait half hidden under flowers, with falling confetti" />
-					<img class="scan" src="/img/hero.jpg" alt="" aria-hidden="true" />
+					<img class="base" src="/img/hero.webp" srcset="/img/hero-720.webp 720w, /img/hero.webp 1086w" sizes="75vh" width="1086" height="1448" fetchpriority="high" decoding="async" alt="Illustration: a portrait half hidden under flowers, with falling confetti" />
+					<img class="scan" src="/img/hero.webp" srcset="/img/hero-720.webp 720w, /img/hero.webp 1086w" sizes="75vh" width="1086" height="1448" decoding="async" alt="" aria-hidden="true" />
 					<div class="shaft" aria-hidden="true"></div>
 					<div class="scanline" aria-hidden="true"></div>
 				</div>
@@ -231,6 +231,48 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		animation: glitch 7s infinite;
 	}
 
+	/* Skeleton: a blurred preview with a shimmer until the real portrait has loaded */
+	.fig::before,
+	.fig::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		transition: opacity 0.7s ease;
+		pointer-events: none;
+	}
+
+	.fig::before {
+		background: url('data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAbABQDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAUCAwQG/8QAIBAAAgICAwADAQAAAAAAAAAAAQIAAxEhBBJBEzEykf/EABYBAQEBAAAAAAAAAAAAAAAAAAABA//EABgRAAMBAQAAAAAAAAAAAAAAAAABAhEh/9oADAMBAAIRAxEAPwDmeJalZJsrD+S7kU1hUsp0T+gPJhUlXGd7j7lFG4SKuAQucezC+M3jqYmAPmYS/wCKEujCiuruNRiK8cdAgH1sxbQxB0ZtSx+4XsevUnEWmyQ0iDVXMxOv7CSBPUbhLg0//9k=') center / cover;
+		filter: blur(18px) saturate(1.1);
+		transform: scale(1.06);
+	}
+
+	.fig::after {
+		z-index: 3;
+		background: linear-gradient(100deg, transparent 30%, rgba(255, 236, 200, 0.16) 50%, transparent 70%) 0 0 / 250% 100%;
+		animation: skeleton 1.3s linear infinite;
+	}
+
+	.fig.loaded::before,
+	.fig.loaded::after {
+		opacity: 0;
+		animation: none;
+	}
+
+	.fig .base {
+		opacity: 0;
+		transition: opacity 0.7s ease;
+	}
+
+	.fig.loaded .base {
+		opacity: 1;
+	}
+
+	@keyframes skeleton {
+		from { background-position: 125% 0; }
+		to { background-position: -125% 0; }
+	}
+
 	.fig img {
 		position: absolute;
 		inset: 0;
@@ -339,7 +381,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		to { top: 110%; }
 	}
 
-	.card:hover,
+	.card.hov,
 	.card:focus-visible {
 		border-color: #6fe3ff;
 		box-shadow: 0 0 50px rgba(111, 227, 255, 0.35), inset 0 0 40px rgba(111, 227, 255, 0.12);
@@ -349,18 +391,18 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	.thumb {
 		position: relative;
 		height: 84px;
-		background-image: url('/img/hero.jpg');
+		background-image: url('/img/hero-720.webp');
 		background-size: 340%;
 		filter: sepia(0.4) contrast(1.15);
 		transition: background-size 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.4s;
 	}
 
-	.card:hover .thumb,
+	.card.hov .thumb,
 	.card.front .thumb {
 		background-size: 380%;
 	}
 
-	.card:hover .thumb {
+	.card.hov .thumb {
 		filter: grayscale(1) contrast(1.6) sepia(1) hue-rotate(150deg) saturate(3);
 	}
 
@@ -429,8 +471,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		text-shadow: 0 0 18px rgba(255, 207, 122, 0.45);
 	}
 
-	.card:hover h2::before,
-	.card:hover h2::after,
+	.card.hov h2::before,
+	.card.hov h2::after,
 	.card.front h2::before,
 	.card.front h2::after {
 		content: attr(data-text);
@@ -468,7 +510,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	}
 
 	.card.front .more,
-	.card:hover .more,
+	.card.hov .more,
 	.card:focus-visible .more {
 		grid-template-rows: 1fr;
 	}
@@ -985,6 +1027,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		.hint { font-size: 0.6rem; white-space: nowrap; }
 		.kanji { display: none; }
 	}
+
+	/* Phones and tablets: cheaper rendering so scrolling stays smooth */
+	@media (max-width: 760px), (pointer: coarse) {
+		.card { filter: none; will-change: transform; }
+		.card.hov { filter: none; }
+		.fig { animation: none; }
+		.fig .scan, .shaft { display: none; }
+		.card.front h2::before, .card.front h2::after { display: none; }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.fig, .fig .scan, .scanline, .shaft, .fig::after { animation: none; }
+		.fig .scan, .scanline { display: none; }
+		.more { transition: none; }
+	}
 </style>
 
 <script>
@@ -1001,6 +1058,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	const conf = scene.querySelector('.confetti') as HTMLCanvasElement;
 	const cctx = conf.getContext('2d')!;
 	const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	// Phones and tablets get a lighter version: fewer particles, low-res canvases, one card at a time.
+	const lite = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+	const MAX_DOTS = lite ? 900 : 4000;
 	const N = cards.length;
 	const titles = cards.map((c) => c.querySelector('h2')!.textContent || '');
 
@@ -1009,7 +1069,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	const ease = (t: number) => 1 - Math.pow(1 - t, 3);
 
 	let W = 0, H = 0;
-	const dpr = Math.min(devicePixelRatio || 1, 2);
+	const dpr = lite ? 1 : Math.min(devicePixelRatio || 1, 2);
 	function size() {
 		W = stage.clientWidth;
 		H = stage.clientHeight;
@@ -1026,7 +1086,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	// ---------- dust particles
 	type Dot = { x: number; y: number; tx: number; ty: number; vx: number; vy: number; life: number; max: number; mode: 0 | 1 | 2; c: string; s: number };
 	const dots: Dot[] = [];
-	const COLORS = ['255,207,122', '255,236,200', '111,227,255', '255,120,90'];
+	const COLORS = ['rgb(255,207,122)', 'rgb(255,236,200)', 'rgb(111,227,255)', 'rgb(255,120,90)'];
 	const pick = () => COLORS[Math.random() < 0.55 ? 0 : Math.random() < 0.5 ? 1 : Math.random() < 0.7 ? 2 : 3];
 
 	function inRect(r: DOMRect) {
@@ -1036,6 +1096,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	// mode 0: converge into the card (assembling), 1: blow away (dissolving), 2: edge sparkle
 	function emit(r: DOMRect, n: number, mode: 0 | 1 | 2) {
 		if (reduced) n = Math.ceil(n / 4);
+		else if (lite) n = Math.ceil(n * 0.35);
+		n = Math.min(n, MAX_DOTS - dots.length);
 		for (let k = 0; k < n; k++) {
 			const p = inRect(r);
 			if (mode === 2) {
@@ -1109,10 +1171,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		if (base.complete && base.naturalWidth) res();
 		else base.addEventListener('load', () => res(), { once: true });
 	});
+	// The preloader no longer waits for the portrait: the skeleton covers that, so the page shows up fast.
+	imgReady.then(() => fig.classList.add('loaded'));
 	const plStart = performance.now();
-	const PL_MS = reduced ? 10 : 1600;
-	let loaded = false;
-	imgReady.then(() => (loaded = true));
+	const seen = sessionStorage.getItem('pb-seen') === '1';
+	sessionStorage.setItem('pb-seen', '1');
+	const PL_MS = reduced ? 10 : seen ? 250 : 900;
+	const loaded = true;
 	(function plTick(now: number) {
 		const t = clamp((now - plStart) / PL_MS);
 		const shown = loaded ? t : Math.min(t, 0.9);
@@ -1145,7 +1210,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 	// ---------- confetti and petals, like the artwork
 	const CONF = ['#d8432f', '#e8b23a', '#3f8a3a', '#3a5aa8', '#e86a2a', '#c94060'];
-	const bits = Array.from({ length: reduced ? 18 : 55 }, (_, i) => ({
+	const bits = Array.from({ length: reduced ? 18 : lite ? 24 : 55 }, (_, i) => ({
 		x: Math.random(), y: Math.random(), s: 6 + Math.random() * 12,
 		v: 0.0005 + Math.random() * 0.001, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.04,
 		c: CONF[i % CONF.length], flip: Math.random() * 6.28, depth: 0.35 + Math.random() * 0.65, petal: i % 7 === 0,
@@ -1222,9 +1287,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	});
 
 	const prevF = new Array(N).fill(0);
+	const wasHidden = new Array(N).fill(false);
 	let lastIdx = -1;
 
 	cards.forEach((c, i) => {
+		// hover styles only for a real mouse: iOS keeps :hover stuck after a tap
+		c.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && c.classList.add('hov'));
+		c.addEventListener('pointerleave', () => c.classList.remove('hov'));
 		c.addEventListener('click', (e) => {
 			if ((e.target as HTMLElement).closest('a')) return;
 			const y = scene.offsetTop + holdAt(i) * (scene.offsetHeight - innerHeight);
@@ -1253,33 +1322,44 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		const vh = H / 100;
 		const ready = reveal > 0.6;
 
+		// read all layout first (a single layout pass per frame), then only write styles
+		const heights = cards.map((c) => c.offsetHeight);
+		const rects = ready ? cards.map((c) => c.getBoundingClientRect()) : [];
+		const sr = stage.getBoundingClientRect();
+
 		cards.forEach((c, i) => {
 			const d = i - s;
 			const th = d * step;
-			const y = d * 24 * vh + Math.sin(now * 0.001 + i) * 6;
+			// on phones the card sits a little lower so it never covers the name and the quote
+			const y = d * 24 * vh + (lite ? 28 : reduced ? 0 : Math.sin(now * 0.001 + i) * 6);
 			const f = clamp(1 - Math.abs(d));
+			// phones show one card at a time (short cross-fade); desktop keeps the whole spiral visible
+			const o = !ready ? 0 : lite ? range(f, 0.45, 0.85) : clamp(1.7 - Math.abs(d) * 0.5);
+			const hidden = o <= 0.01;
+			if (hidden && wasHidden[i]) {
+				prevF[i] = f;
+				return;
+			}
+			wasHidden[i] = hidden;
 			// never let the open card grow taller than the screen (small laptops, phones)
 			let sc = 0.72 + f * 0.26;
 			if (f > 0.5) {
 				const persp = 1500 / (1500 - R);
-				sc = Math.min(sc, (H * 0.86) / (c.offsetHeight * persp));
+				sc = Math.min(sc, (lite ? H - 210 : H * 0.86) / (heights[i] * persp));
 			}
-			const o = ready ? clamp(1.7 - Math.abs(d) * 0.5) : 0;
 			c.style.transform = `translate(-50%, -50%) translate3d(0, ${y}px, 0) rotateY(${th}deg) translateZ(${R}px) rotateY(${-th * 0.8}deg) scale(${sc})`;
 			c.style.setProperty('--o', o.toFixed(3));
-			const m = range(f, 0.25, 0.9);
-			c.style.setProperty('--m', m.toFixed(3));
+			c.style.setProperty('--m', range(f, 0.25, 0.9).toFixed(3));
 			c.classList.toggle('front', f > 0.82);
-			c.style.visibility = o <= 0.01 ? 'hidden' : 'visible';
+			c.style.visibility = hidden ? 'hidden' : 'visible';
 
 			// dust: assembling when moving toward the front, blowing away when leaving
 			if (ready) {
 				const df = f - prevF[i];
 				if (Math.abs(df) > 0.0015 && f > 0.03 && f < 0.97) {
-					const r = c.getBoundingClientRect();
-					emit(r, Math.min(70, Math.ceil(Math.abs(df) * 2600)), df > 0 ? 0 : 1);
-				} else if (f > 0.97 && Math.random() < 0.6) {
-					emit(c.getBoundingClientRect(), 2, 2);
+					emit(rects[i], Math.min(70, Math.ceil(Math.abs(df) * 2600)), df > 0 ? 0 : 1);
+				} else if (f > 0.97 && Math.random() < (lite ? 0.25 : 0.6)) {
+					emit(rects[i], 2, 2);
 				}
 			}
 			prevF[i] = f;
@@ -1293,7 +1373,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		}
 
 		// draw dust
-		const sr = stage.getBoundingClientRect();
 		for (let k = dots.length - 1; k >= 0; k--) {
 			const p = dots[k];
 			p.life++;
@@ -1315,11 +1394,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
 				p.y += p.vy;
 				a = Math.sin(t * Math.PI) * 0.8;
 			}
-			dctx.fillStyle = `rgba(${p.c},${a})`;
+			dctx.globalAlpha = a;
+			dctx.fillStyle = p.c;
 			dctx.fillRect(p.x - sr.left, p.y - sr.top, p.s, p.s);
 			if (p.life >= p.max) dots.splice(k, 1);
 		}
-		if (dots.length > 6000) dots.splice(0, dots.length - 6000);
+		dctx.globalAlpha = 1;
 
 		requestAnimationFrame(frame);
 	}

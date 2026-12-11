@@ -97,10 +97,21 @@ const schema = {
 		<link rel="alternate" type="text/plain" title="About Paola Bogatu, for AI assistants" href="/llms.txt" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<!-- The portrait is the first thing on screen: fetch it first -->
+		<link rel="preload" as="image" href="/img/hero.webp" imagesrcset="/img/hero-720.webp 720w, /img/hero.webp 1086w" imagesizes="75vh" fetchpriority="high" />
+		<!-- Fonts load without blocking the first paint -->
 		<link
+			rel="preload"
+			as="style"
 			href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Shippori+Mincho:wght@500;800&family=Share+Tech+Mono&family=Inter:wght@300;400;600&display=swap"
-			rel="stylesheet"
+			onload="this.onload=null;this.rel='stylesheet'"
 		/>
+		<noscript>
+			<link
+				rel="stylesheet"
+				href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Shippori+Mincho:wght@500;800&family=Share+Tech+Mono&family=Inter:wght@300;400;600&display=swap"
+			/>
+		</noscript>
 	</head>
 	<body>
 		<div class="cursor" aria-hidden="true"><i></i></div>
