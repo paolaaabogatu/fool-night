@@ -1014,7 +1014,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	}
 
 	@media (max-width: 760px) {
-		.card, .card.wide { width: min(300px, 82vw); }
+		.card, .card.wide { width: min(340px, 90vw); }
+		.timeline p { font-size: 0.7rem; line-height: 1.35; }
 		.thumb { height: 90px; }
 		.bigword { font-size: 22vh; }
 		.top { padding: 1rem; gap: 1rem; }
@@ -1039,7 +1040,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		/* one swipe = one card: the page always stops on a whole card, never between two */
 		:global(html) { scroll-snap-type: y mandatory; }
 		.scene :global(.snap) { scroll-snap-stop: always; }
-		.foot { scroll-snap-align: end; }
+
+		/* one extra stop after the last card: only the portrait, then it loops back to the first card */
+		.scene { height: calc(100vh + (var(--n) + 1) * 120vh); }
+		.foot { display: none; }
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -1253,25 +1257,31 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		const r = scene.getBoundingClientRect();
 		target = clamp(-r.top / (scene.offsetHeight - innerHeight));
 	}
-	addEventListener('scroll', measure, { passive: true });
+	let lastScroll = 0;
+	addEventListener('scroll', () => { lastScroll = performance.now(); measure(); }, { passive: true });
 	addEventListener('resize', measure);
 
 	// Each card gets an equal slice of the scroll. In the first part of the slice the
 	// spiral turns to bring the card forward; for the rest it holds still so it can be read.
 	const MOVE = 0.45;
 	const smooth = (t: number) => t * t * (3 - 2 * t);
+	// Phones get one extra slice after the last card: the cards leave and only the portrait
+	// stays (same as the start), then the page jumps back to the top and the cycle repeats.
+	const SL = lite ? N + 1 : N;
 	function cardPos(p: number) {
-		const g = clamp(p) * N;
-		const j = Math.min(N - 1, Math.floor(g));
+		const g = clamp(p) * SL;
+		const j = Math.min(SL - 1, Math.floor(g));
 		const t = g - j;
+		const k = smooth(clamp(t / MOVE));
+		if (j === N) return N - 1 + 1.15 * k; // outro
 		const from = j === 0 ? -1.15 : j - 1;
-		return from + (j - from) * smooth(clamp(t / MOVE));
+		return from + (j - from) * k;
 	}
-	// scroll fraction where card i sits in the middle of its hold
-	const holdAt = (i: number) => (i + MOVE + (1 - MOVE) / 2) / N;
+	// scroll fraction where card i (or the outro, i = N) sits in the middle of its hold
+	const holdAt = (i: number) => (i + MOVE + (1 - MOVE) / 2) / SL;
 
 	// Invisible snap points so the page gently settles on each card
-	const snaps = Array.from({ length: N }, () => {
+	const snaps = Array.from({ length: SL }, () => {
 		const el = document.createElement('i');
 		el.className = 'snap';
 		scene.appendChild(el);
@@ -1296,6 +1306,24 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		my = e.clientY / innerHeight - 0.5;
 	});
 
+	// Phones: every card opens at the same scale (the one the tallest card needs to fit),
+	// so the long Evolution card is not narrower than the others.
+	let liteScale = 1;
+	function measureFull() {
+		if (!lite) return;
+		const full = cards.map((c) => {
+			const more = c.querySelector('.more') as HTMLElement | null;
+			const inner = more?.firstElementChild as HTMLElement | null;
+			return c.offsetHeight - (more?.offsetHeight ?? 0) + (inner?.scrollHeight ?? 0);
+		});
+		const R = Math.min(W * 0.34, 420);
+		const persp = 1500 / (1500 - R);
+		liteScale = Math.min(0.98, ...full.map((h) => (H - 190) / (h * persp)));
+	}
+	measureFull();
+	addEventListener('resize', measureFull);
+	document.fonts?.ready.then(measureFull);
+
 	const prevF = new Array(N).fill(0);
 	const wasHidden = new Array(N).fill(false);
 	let lastIdx = -1;
@@ -1312,6 +1340,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	});
 
 	function frame(now: number) {
+		// phones: once the page has settled on the outro (portrait only), quietly go back to the top,
+		// which looks exactly the same, so the next swipe opens the first card again
+		if (lite && target > (N + MOVE) / SL && Math.abs(target - cur) < 0.002 && now - lastScroll > 300) {
+			scrollTo(0, 0);
+			target = cur = 0;
+		}
 		cur += (target - cur) * (lite ? 0.16 : 0.07); // phones: the card settles faster after the snap
 		if (Math.abs(target - cur) < 0.0001) cur = target;
 		smx += (mx - smx) * 0.06;
@@ -1353,9 +1387,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
 			wasHidden[i] = hidden;
 			// never let the open card grow taller than the screen (small laptops, phones)
 			let sc = 0.72 + f * 0.26;
-			if (f > 0.5) {
+			if (lite) sc *= liteScale / 0.98;
+			else if (f > 0.5) {
 				const persp = 1500 / (1500 - R);
-				sc = Math.min(sc, (lite ? H - 210 : H * 0.86) / (heights[i] * persp));
+				sc = Math.min(sc, (H * 0.86) / (heights[i] * persp));
 			}
 			c.style.transform = `translate(-50%, -50%) translate3d(0, ${y}px, 0) rotateY(${th}deg) translateZ(${R}px) rotateY(${-th * 0.8}deg) scale(${sc})`;
 			c.style.setProperty('--o', o.toFixed(3));
