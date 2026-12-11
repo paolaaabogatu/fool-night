@@ -1,0 +1,8 @@
+// Cloudflare Workers config: serves the static Astro build from ./dist (no adapter needed).
+{
+	"name": "fool-night",
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		"directory": "./dist"
+	}
+}
