@@ -1035,6 +1035,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		.fig { animation: none; }
 		.fig .scan, .shaft { display: none; }
 		.card.front h2::before, .card.front h2::after { display: none; }
+
+		/* one swipe = one card: the page always stops on a whole card, never between two */
+		:global(html) { scroll-snap-type: y mandatory; }
+		.scene :global(.snap) { scroll-snap-stop: always; }
+		.foot { scroll-snap-align: end; }
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -1272,6 +1277,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		scene.appendChild(el);
 		return el;
 	});
+	// one more snap at the very top, so the intro (portrait without cards) is a stop too
+	const topSnap = document.createElement('i');
+	topSnap.className = 'snap';
+	topSnap.style.top = '0px';
+	scene.appendChild(topSnap);
 	function placeSnaps() {
 		const span = scene.offsetHeight - innerHeight;
 		snaps.forEach((el, i) => (el.style.top = `${holdAt(i) * span}px`));
@@ -1302,7 +1312,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	});
 
 	function frame(now: number) {
-		cur += (target - cur) * 0.07;
+		cur += (target - cur) * (lite ? 0.16 : 0.07); // phones: the card settles faster after the snap
 		if (Math.abs(target - cur) < 0.0001) cur = target;
 		smx += (mx - smx) * 0.06;
 		smy += (my - smy) * 0.06;
