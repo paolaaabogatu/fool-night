@@ -31,5 +31,5 @@ export const knowledge = [
 
 // GitHub and LinkedIn are hidden until Paola sends the links: add them to this list.
 export const contact = [
-	{ k: 'Email', v: 'paolabogatu@gmail.com', href: 'mailto:paolabogatu@gmail.com' },
+	{ k: 'Email', v: 'contact@paolabogatu.dev', href: 'mailto:contact@paolabogatu.dev' },
 ];
