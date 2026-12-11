@@ -1399,7 +1399,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 			scrollTo(0, 0);
 			target = cur = 0;
 		}
-		cur += (target - cur) * (lite ? 0.16 : 0.07); // phones: the card settles faster after the snap
+		cur += (target - cur) * (lite ? 0.085 : 0.07); // phones: a soft glide into the next card
 		if (Math.abs(target - cur) < 0.0001) cur = target;
 		smx += (mx - smx) * 0.06;
 		smy += (my - smy) * 0.06;
@@ -1444,12 +1444,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		// phones: when the spiral is still, the cards need no update at all
 		if (!lite || moving) cards.forEach((c, i) => {
 			const d = i - s;
-			const th = d * step;
+			const th = d * (lite ? step * 0.6 : step); // phones: a gentler turn between cards
 			// on phones the card sits a little lower so it never covers the name and the quote
 			const y = d * 24 * vh + (lite ? 28 : reduced ? 0 : Math.sin(now * 0.001 + i) * 6);
 			const f = clamp(1 - Math.abs(d));
 			// phones show one card at a time (short cross-fade); desktop keeps the whole spiral visible
-			const o = !ready ? 0 : lite ? range(f, 0.45, 0.85) : clamp(1.7 - Math.abs(d) * 0.5);
+			// phones: the old card fades out completely before the new one fades in, so two never overlap
+			const o = !ready ? 0 : lite ? smooth(range(f, 0.5, 0.95)) : clamp(1.7 - Math.abs(d) * 0.5);
 			const hidden = o <= 0.01;
 			if (hidden && wasHidden[i]) {
 				prevF[i] = f;
@@ -1458,7 +1459,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 			wasHidden[i] = hidden;
 			// never let the open card grow taller than the screen (small laptops, phones)
 			let sc = 0.72 + f * 0.26;
-			if (lite) sc *= liteScale / 0.98;
+			if (lite) sc = liteScale * (0.9 + 0.1 * o); // and grows in gently as it appears
 			else if (f > 0.5) {
 				const persp = 1500 / (1500 - R);
 				sc = Math.min(sc, (H * 0.86) / (heights[i] * persp));
