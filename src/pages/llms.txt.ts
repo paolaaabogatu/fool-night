@@ -6,7 +6,7 @@ export const GET: APIRoute = ({ site }) => {
 	const url = site ? new URL('/', site).href : '/';
 	const text = `# Paola Bogatu
 
-> Paola Bogatu is a full-stack software engineer from Galați, Romania. She currently works as a Digital Developer at FintechOS, building digital banking onboarding for ProCredit Bank, and she builds her own apps, such as Readar. She cares about design and how software feels to use.
+> Paola Bogatu is a full-stack software engineer from Galați, Romania. She currently works as a Digital Developer at FintechOS, building digital banking products, and she builds her own apps, such as Readar. She cares about design and how software feels to use.
 
 Website: ${url}
 
