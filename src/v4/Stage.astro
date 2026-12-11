@@ -32,7 +32,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
 			<div class="helix">
 				<div class="fig">
 					<img class="base" src="/img/hero.webp" srcset="/img/hero-720.webp 720w, /img/hero.webp 1086w" sizes="75vh" width="1086" height="1448" fetchpriority="high" decoding="async" alt="Illustration: a portrait half hidden under flowers, with falling confetti" />
-					<img class="scan" src="/img/hero.webp" srcset="/img/hero-720.webp 720w, /img/hero.webp 1086w" sizes="75vh" width="1086" height="1448" decoding="async" alt="" aria-hidden="true" />
+					<div class="scanband" aria-hidden="true">
+					<picture>
+						<!-- phones get the cyan scan image already tinted, so no costly CSS filter is needed -->
+						<source media="(max-width: 760px), (pointer: coarse)" srcset="/img/hero-scan.webp" />
+						<img class="scan" src="/img/hero.webp" srcset="/img/hero-720.webp 720w, /img/hero.webp 1086w" sizes="75vh" width="1086" height="1448" decoding="async" alt="" aria-hidden="true" />
+					</picture>
+					</div>
 					<div class="shaft" aria-hidden="true"></div>
 					<div class="scanline" aria-hidden="true"></div>
 				</div>
@@ -282,11 +288,41 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		display: block;
 	}
 
-	.fig .scan {
-		filter: grayscale(1) contrast(1.8) brightness(1.25) sepia(1) hue-rotate(150deg) saturate(3.5);
+	/* The cyan scan: a 15% band slides down over the portrait. Only transforms are animated
+	   (the band moves down, the image inside moves up by the same amount), so it stays on the GPU. */
+	.scanband {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 0;
+		height: 15%;
+		overflow: hidden;
 		mix-blend-mode: screen;
-		clip-path: inset(-15% 0 100% 0);
-		animation: scan 6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+		transform: translateY(-100%);
+		animation: band 6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+		will-change: transform;
+	}
+
+	.fig .scanband .scan {
+		inset: auto;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: calc(100% / 0.15);
+		filter: grayscale(1) contrast(1.8) brightness(1.25) sepia(1) hue-rotate(150deg) saturate(3.5);
+		transform: translateY(15%);
+		animation: bandImg 6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+		will-change: transform;
+	}
+
+	@keyframes band {
+		0% { transform: translateY(-100%); }
+		55%, 100% { transform: translateY(666.67%); }
+	}
+
+	@keyframes bandImg {
+		0% { transform: translateY(15%); }
+		55%, 100% { transform: translateY(-100%); }
 	}
 
 	.scanline {
@@ -294,21 +330,20 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		left: 0;
 		right: 0;
 		height: 2px;
-		top: -2%;
+		top: 0;
+		transform: translateY(-2vh);
+		will-change: transform;
 		background: linear-gradient(90deg, transparent, #6fe3ff, #fff, #6fe3ff, transparent);
 		box-shadow: 0 0 18px #6fe3ff, 0 0 40px #6fe3ff;
 		animation: line 6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
 	}
 
-	@keyframes scan {
-		0% { clip-path: inset(-15% 0 100% 0); }
-		55%, 100% { clip-path: inset(100% 0 -15% 0); }
-	}
+
 
 	@keyframes line {
-		0% { top: -2%; opacity: 1; }
-		55% { top: 100%; opacity: 1; }
-		56%, 100% { top: 100%; opacity: 0; }
+		0% { transform: translateY(-2vh); opacity: 1; }
+		55% { transform: translateY(100vh); opacity: 1; }
+		56%, 100% { transform: translateY(100vh); opacity: 0; }
 	}
 
 	.shaft {
@@ -378,7 +413,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	}
 
 	@keyframes sweep {
-		to { top: 110%; }
+		to { transform: translateY(375%); }
 	}
 
 	.card.hov,
@@ -630,7 +665,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	.progress i {
 		display: block;
 		height: 100%;
-		width: calc(var(--p, 0) * 100%);
+		width: 100%;
+		transform: scaleX(0);
+		transform-origin: 0 50%;
 		background: linear-gradient(90deg, var(--holo), #6fe3ff);
 		box-shadow: 0 0 10px #6fe3ff;
 	}
@@ -1034,7 +1071,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		.card { filter: none; will-change: transform; }
 		.card.hov { filter: none; }
 		.fig { animation: none; }
-		.fig .scan, .shaft { display: none; }
+		.fig .scanband .scan { filter: none; }
+		/* only one card is visible at a time, so it stays open: no height animation while scrolling */
+		.more { grid-template-rows: 1fr; transition: none; }
+		.quote em { animation: none; }
+		.thumb { transition: none; }
+		.shaft { display: none; }
 		.card.front h2::before, .card.front h2::after { display: none; }
 
 		/* one swipe = one card: the page always stops on a whole card, never between two */
@@ -1047,8 +1089,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.fig, .fig .scan, .scanline, .shaft, .fig::after { animation: none; }
-		.fig .scan, .scanline { display: none; }
+		.fig, .scanband, .fig .scan, .scanline, .shaft, .fig::after { animation: none; }
+		.scanband, .scanline { display: none; }
 		.more { transition: none; }
 	}
 </style>
@@ -1069,7 +1111,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	// Phones and tablets get a lighter version: fewer particles, low-res canvases, one card at a time.
 	const lite = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
-	const MAX_DOTS = lite ? 900 : 4000;
+	const MAX_DOTS = lite ? 500 : 4000;
 	const N = cards.length;
 	const titles = cards.map((c) => c.querySelector('h2')!.textContent || '');
 
@@ -1105,7 +1147,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	// mode 0: converge into the card (assembling), 1: blow away (dissolving), 2: edge sparkle
 	function emit(r: DOMRect, n: number, mode: 0 | 1 | 2) {
 		if (reduced) n = Math.ceil(n / 4);
-		else if (lite) n = Math.ceil(n * 0.35);
+		else if (lite) n = Math.ceil(n * 0.2);
 		n = Math.min(n, MAX_DOTS - dots.length);
 		for (let k = 0; k < n; k++) {
 			const p = inRect(r);
@@ -1253,10 +1295,18 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 	// ---------- scroll + helix
 	let target = 0, cur = 0;
+	// scroll position -> progress, from cached numbers (no layout read on every scroll event)
+	let sceneTop = 0, span = 1;
 	function measure() {
-		const r = scene.getBoundingClientRect();
-		target = clamp(-r.top / (scene.offsetHeight - innerHeight));
+		target = clamp((scrollY - sceneTop) / span);
 	}
+	function cacheScene() {
+		sceneTop = scene.getBoundingClientRect().top + scrollY;
+		span = Math.max(1, scene.offsetHeight - innerHeight);
+		measure();
+	}
+	cacheScene();
+	addEventListener('resize', cacheScene);
 	let lastScroll = 0;
 	addEventListener('scroll', () => { lastScroll = performance.now(); measure(); }, { passive: true });
 	addEventListener('resize', measure);
@@ -1325,6 +1375,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	document.fonts?.ready.then(measureFull);
 
 	const prevF = new Array(N).fill(0);
+	const last = { reveal: '', p: '', helix: '', s: '', ready: false };
+	const hint = scene.querySelector('.hint') as HTMLElement;
+	const bar = scene.querySelector('.progress i') as HTMLElement;
 	const wasHidden = new Array(N).fill(false);
 	let lastIdx = -1;
 
@@ -1354,11 +1407,25 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		drawConfetti(smx);
 		dctx.clearRect(0, 0, W, H);
 		const reveal = drawIntro(now);
-		fig.style.setProperty('--reveal', reveal.toFixed(3));
-		stage.style.setProperty('--ui', reveal.toFixed(3));
-
-		stage.style.setProperty('--p', cur.toFixed(4));
-		helix.style.transform = `rotateX(${smy * -6}deg) rotateY(${smx * 10}deg)`;
+		// only touch styles when a value really changes: custom properties set on a parent
+		// make the browser recheck the styles of everything inside it
+		const rv = reveal.toFixed(3);
+		if (rv !== last.reveal) {
+			last.reveal = rv;
+			fig.style.setProperty('--reveal', rv);
+			stage.style.setProperty('--ui', rv);
+		}
+		const pv = cur.toFixed(4);
+		if (pv !== last.p) {
+			last.p = pv;
+			hint.style.setProperty('--p', pv);
+			bar.style.transform = `scaleX(${pv})`;
+		}
+		const ht = `rotateX(${(smy * -6).toFixed(2)}deg) rotateY(${(smx * 10).toFixed(2)}deg)`;
+		if (ht !== last.helix) {
+			last.helix = ht;
+			helix.style.transform = ht;
+		}
 
 		const s = cardPos(cur);
 		const R = Math.min(W * 0.34, 420);
@@ -1367,11 +1434,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		const ready = reveal > 0.6;
 
 		// read all layout first (a single layout pass per frame), then only write styles
-		const heights = cards.map((c) => c.offsetHeight);
-		const rects = ready ? cards.map((c) => c.getBoundingClientRect()) : [];
-		const sr = stage.getBoundingClientRect();
+		const heights = lite ? [] : cards.map((c) => c.offsetHeight);
+		const moving = s.toFixed(4) !== last.s || ready !== last.ready;
+		last.s = s.toFixed(4);
+		last.ready = ready;
+		const rects = ready && (moving || !lite) ? cards.map((c) => c.getBoundingClientRect()) : [];
+		const sr = !lite || moving || dots.length ? stage.getBoundingClientRect() : null;
 
-		cards.forEach((c, i) => {
+		// phones: when the spiral is still, the cards need no update at all
+		if (!lite || moving) cards.forEach((c, i) => {
 			const d = i - s;
 			const th = d * step;
 			// on phones the card sits a little lower so it never covers the name and the quote
@@ -1393,8 +1464,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 				sc = Math.min(sc, (H * 0.86) / (heights[i] * persp));
 			}
 			c.style.transform = `translate(-50%, -50%) translate3d(0, ${y}px, 0) rotateY(${th}deg) translateZ(${R}px) rotateY(${-th * 0.8}deg) scale(${sc})`;
-			c.style.setProperty('--o', o.toFixed(3));
-			c.style.setProperty('--m', range(f, 0.25, 0.9).toFixed(3));
+			c.style.opacity = o.toFixed(3);
+			if (!lite) c.style.setProperty('--m', range(f, 0.25, 0.9).toFixed(3));
 			c.classList.toggle('front', f > 0.82);
 			c.style.visibility = hidden ? 'hidden' : 'visible';
 
@@ -1441,7 +1512,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 			}
 			dctx.globalAlpha = a;
 			dctx.fillStyle = p.c;
-			dctx.fillRect(p.x - sr.left, p.y - sr.top, p.s, p.s);
+			dctx.fillRect(p.x - sr!.left, p.y - sr!.top, p.s, p.s);
 			if (p.life >= p.max) dots.splice(k, 1);
 		}
 		dctx.globalAlpha = 1;
