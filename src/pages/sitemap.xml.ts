@@ -1,0 +1,16 @@
+import type { APIRoute } from 'astro';
+
+export const GET: APIRoute = ({ site }) => {
+	const base = site ?? new URL('http://localhost:4321');
+	const today = new Date().toISOString().slice(0, 10);
+	const urls = [
+		{ loc: new URL('/', base).href, priority: '1.0' },
+		{ loc: new URL('/llms.txt', base).href, priority: '0.3' },
+	];
+	const body = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `\t<url><loc>${u.loc}</loc><lastmod>${today}</lastmod><priority>${u.priority}</priority></url>`).join('\n')}
+</urlset>
+`;
+	return new Response(body, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
+};

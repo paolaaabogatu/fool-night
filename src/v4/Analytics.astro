@@ -1,0 +1,92 @@
+---
+// Google Analytics 4, loaded only after the visitor accepts (GDPR).
+// Set PUBLIC_GA_ID=G-XXXXXXXXXX in .env (or in the host's environment variables) to turn it on.
+const gaId = import.meta.env.PUBLIC_GA_ID;
+---
+
+{gaId && (
+	<div class="consent" data-ga={gaId} hidden role="dialog" aria-label="Cookie consent">
+		<p>I use Google Analytics to see how many people visit. OK with a cookie?</p>
+		<div class="actions">
+			<button type="button" data-consent="yes" data-hover>Sure</button>
+			<button type="button" data-consent="no" data-hover>No thanks</button>
+		</div>
+	</div>
+)}
+
+<script>
+	const box = document.querySelector<HTMLElement>('.consent');
+	if (box) {
+		const id = box.dataset.ga!;
+		const KEY = 'pb-consent';
+
+		const load = () => {
+			const s = document.createElement('script');
+			s.async = true;
+			s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+			document.head.append(s);
+			const w = window as any;
+			w.dataLayer = w.dataLayer || [];
+			w.gtag = function () { w.dataLayer.push(arguments); };
+			w.gtag('js', new Date());
+			w.gtag('config', id, { anonymize_ip: true });
+		};
+
+		const saved = localStorage.getItem(KEY);
+		if (saved === 'yes') load();
+		else if (saved !== 'no') {
+			setTimeout(() => (box.hidden = false), 2500);
+			box.addEventListener('click', (e) => {
+				const v = (e.target as HTMLElement).closest<HTMLElement>('[data-consent]')?.dataset.consent;
+				if (!v) return;
+				localStorage.setItem(KEY, v);
+				box.hidden = true;
+				if (v === 'yes') load();
+			});
+		}
+	}
+</script>
+
+<style>
+	.consent {
+		position: fixed;
+		right: 1.2rem;
+		bottom: 1.2rem;
+		z-index: 60;
+		max-width: 300px;
+		padding: 0.9rem 1rem;
+		font-family: 'Share Tech Mono', monospace;
+		font-size: 0.72rem;
+		letter-spacing: 0.04em;
+		line-height: 1.45;
+		color: #f3e3c4;
+		background: rgba(18, 11, 6, 0.88);
+		border: 1px solid rgba(255, 207, 122, 0.35);
+		backdrop-filter: blur(8px);
+		animation: in 0.5s ease both;
+	}
+	.consent[hidden] { display: none; }
+	.consent p { margin: 0 0 0.7rem; }
+	.actions { display: flex; gap: 0.5rem; }
+	button {
+		font: inherit;
+		text-transform: uppercase;
+		letter-spacing: 0.15em;
+		padding: 0.4rem 0.8rem;
+		color: #120b06;
+		background: #ffcf7a;
+		border: 0;
+		cursor: pointer;
+	}
+	button[data-consent='no'] {
+		color: #f3e3c4;
+		background: transparent;
+		border: 1px solid rgba(255, 207, 122, 0.35);
+	}
+	@keyframes in {
+		from { opacity: 0; transform: translateY(10px); }
+	}
+	@media (max-width: 760px) {
+		.consent { left: 1rem; right: 1rem; bottom: 1rem; max-width: none; }
+	}
+</style>

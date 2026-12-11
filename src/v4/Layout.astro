@@ -8,19 +8,50 @@ const {
 	description = 'Paola Bogatu is a full-stack software engineer from Galați, Romania. She builds digital banking products and her own apps, with a love for design.',
 } = Astro.props;
 
-// Set `site` in astro.config.mjs to the real domain so these become absolute URLs.
+import Analytics from './Analytics.astro';
+
+// Set SITE_URL (or `site` in astro.config.mjs) to the real domain so these become absolute URLs.
 const site = Astro.site;
-const canonical = site ? new URL(Astro.url.pathname, site).href : undefined;
+// Every route of this page (/ and /v4) points search engines at the home page.
+const canonical = site ? new URL('/', site).href : undefined;
 const ogImage = site ? new URL('/img/og.jpg', site).href : '/img/og.jpg';
-const person = {
+const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION;
+const id = site ? new URL('/#paola', site).href : '#paola';
+const schema = {
 	'@context': 'https://schema.org',
-	'@type': 'Person',
-	name: 'Paola Bogatu',
-	jobTitle: 'Software Engineer',
-	description,
-	...(site ? { url: site.href } : {}),
-	knowsAbout: ['Software engineering', 'React', 'TypeScript', 'Astro', 'NestJS', 'Next.js', 'React Native', 'Fintech', 'UI design'],
-	address: { '@type': 'PostalAddress', addressLocality: 'Galați', addressCountry: 'RO' },
+	'@graph': [
+		{
+			'@type': 'Person',
+			'@id': id,
+			name: 'Paola Bogatu',
+			givenName: 'Paola',
+			familyName: 'Bogatu',
+			jobTitle: 'Software Engineer',
+			description,
+			...(site ? { url: site.href, image: ogImage } : {}),
+			worksFor: { '@type': 'Organization', name: 'FintechOS', url: 'https://fintechos.com' },
+			alumniOf: { '@type': 'CollegeOrUniversity', name: 'Dunărea de Jos University of Galați' },
+			knowsAbout: ['Software engineering', 'Full-stack development', 'React', 'Next.js', 'React Native', 'TypeScript', 'NestJS', 'Astro', 'Shopify', 'SQL', 'Fintech', 'Digital onboarding', 'KYC / AML', 'Onfido', 'Keycloak', 'UI design'],
+			knowsLanguage: ['ro', 'en'],
+			address: { '@type': 'PostalAddress', addressLocality: 'Galați', addressCountry: 'RO' },
+			nationality: { '@type': 'Country', name: 'Romania' },
+		},
+		{
+			'@type': 'ProfilePage',
+			name: title,
+			description,
+			...(canonical ? { url: canonical } : {}),
+			inLanguage: 'en',
+			mainEntity: { '@id': id },
+		},
+		{
+			'@type': 'WebSite',
+			name: 'Paola Bogatu',
+			alternateName: ['Paola Bogatu Portfolio', 'PAOLA BOGATU'],
+			...(site ? { url: site.href } : {}),
+			author: { '@id': id },
+		},
+	],
 };
 ---
 
@@ -34,7 +65,7 @@ const person = {
 		<meta name="description" content={description} />
 		<meta name="author" content="Paola Bogatu" />
 		<meta name="keywords" content="Paola Bogatu, software engineer, full-stack developer, React developer, Next.js, React Native, fintech, Galați, Romania, portfolio, Readar" />
-		<meta name="robots" content="index, follow" />
+		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 		<meta name="theme-color" content="#120b06" />
 		<meta name="color-scheme" content="dark" />
 		{canonical && <link rel="canonical" href={canonical} />}
@@ -60,7 +91,10 @@ const person = {
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImage} />
 
-		<script type="application/ld+json" set:html={JSON.stringify(person)} />
+		<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+		{gscToken && <meta name="google-site-verification" content={gscToken} />}
+		<link rel="sitemap" href="/sitemap.xml" />
+		<link rel="alternate" type="text/plain" title="About Paola Bogatu, for AI assistants" href="/llms.txt" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
@@ -72,6 +106,7 @@ const person = {
 		<div class="cursor" aria-hidden="true"><i></i></div>
 		<div class="grain" aria-hidden="true"></div>
 		<slot />
+		<Analytics />
 	</body>
 </html>
 
