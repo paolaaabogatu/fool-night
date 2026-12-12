@@ -1132,6 +1132,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	@media (max-width: 760px), (pointer: coarse) {
 		.card { filter: none; will-change: transform; }
 		.card.hov { filter: none; }
+		.fig { animation: none; }
 		/* only one card is visible at a time, so it stays open: no height animation while scrolling */
 		.more { grid-template-rows: 1fr; transition: none; }
 		.quote em { animation: none; }
@@ -1141,6 +1142,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		.confetti, .dust { display: none; }
 		.confetti-css, .glints { display: block; }
 		.shaft { display: none; }
+		.card.front h2::before, .card.front h2::after { display: none; }
 
 		/* one swipe = one card: the page always stops on a whole card, never between two */
 		:global(html) { scroll-snap-type: y mandatory; }
