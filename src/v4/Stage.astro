@@ -69,7 +69,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 					<div class="scanband" aria-hidden="true">
 					<picture>
 						<!-- phones get the cyan scan image already tinted, so no costly CSS filter is needed -->
-						<source media="(max-width: 760px), (pointer: coarse)" srcset="/img/hero-scan.webp" />
+						<source media="(max-width: 760px), (pointer: coarse)" srcset="/img/hero-scan-v2.webp" />
 						<img class="scan" src="/img/hero.webp" srcset="/img/hero-720.webp 720w, /img/hero.webp 1086w" sizes="75vh" width="1086" height="1448" decoding="async" alt="" aria-hidden="true" />
 					</picture>
 					</div>
@@ -331,7 +331,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		top: 0;
 		height: 15%;
 		overflow: hidden;
-		mix-blend-mode: screen;
+		/* drawn over the portrait as-is (no screen blend), so the cyan stays deep instead of washing out to white */
+		opacity: 0.9;
 		transform: translateY(-100%);
 		animation: band 6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
 		will-change: transform;
