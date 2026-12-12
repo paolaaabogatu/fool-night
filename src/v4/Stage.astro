@@ -66,13 +66,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 			<div class="helix">
 				<div class="fig">
 					<img class="base" src="/img/hero.webp" srcset="/img/hero-720.webp 720w, /img/hero.webp 1086w" sizes="75vh" width="1086" height="1448" fetchpriority="high" decoding="async" alt="Illustration: a portrait half hidden under flowers, with falling confetti" />
-					<div class="scanband" aria-hidden="true">
-					<picture>
-						<!-- phones get the cyan scan image already tinted, so no costly CSS filter is needed -->
-						<source media="(max-width: 760px), (pointer: coarse)" srcset="/img/hero-scan-v2.webp" />
-						<img class="scan" src="/img/hero.webp" srcset="/img/hero-720.webp 720w, /img/hero.webp 1086w" sizes="75vh" width="1086" height="1448" decoding="async" alt="" aria-hidden="true" />
-					</picture>
-					</div>
+					<img class="scan" src="/img/hero.webp" srcset="/img/hero-720.webp 720w, /img/hero.webp 1086w" sizes="75vh" width="1086" height="1448" decoding="async" alt="" aria-hidden="true" />
 					<div class="shaft" aria-hidden="true"></div>
 					<div class="scanline" aria-hidden="true"></div>
 				</div>
@@ -322,42 +316,17 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		display: block;
 	}
 
-	/* The cyan scan: a 15% band slides down over the portrait. Only transforms are animated
-	   (the band moves down, the image inside moves up by the same amount), so it stays on the GPU. */
-	.scanband {
-		position: absolute;
-		left: 0;
-		right: 0;
-		top: 0;
-		height: 15%;
-		overflow: hidden;
-		/* drawn over the portrait as-is (no screen blend), so the cyan stays deep instead of washing out to white */
-		opacity: 0.9;
-		transform: translateY(-100%);
-		animation: band 6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
-		will-change: transform;
-	}
-
-	.fig .scanband .scan {
-		inset: auto;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: calc(100% / 0.15);
+	/* The cyan scan, exactly as originally designed */
+	.fig .scan {
 		filter: grayscale(1) contrast(1.8) brightness(1.25) sepia(1) hue-rotate(150deg) saturate(3.5);
-		transform: translateY(15%);
-		animation: bandImg 6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
-		will-change: transform;
+		mix-blend-mode: screen;
+		clip-path: inset(-15% 0 100% 0);
+		animation: scan 6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
 	}
 
-	@keyframes band {
-		0% { transform: translateY(-100%); }
-		55%, 100% { transform: translateY(666.67%); }
-	}
-
-	@keyframes bandImg {
-		0% { transform: translateY(15%); }
-		55%, 100% { transform: translateY(-100%); }
+	@keyframes scan {
+		0% { clip-path: inset(-15% 0 100% 0); }
+		55%, 100% { clip-path: inset(100% 0 -15% 0); }
 	}
 
 	.scanline {
@@ -1163,7 +1132,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
 		.card { filter: none; will-change: transform; }
 		.card.hov { filter: none; }
 		.fig { animation: none; }
-		.fig .scanband .scan { filter: none; }
 		/* only one card is visible at a time, so it stays open: no height animation while scrolling */
 		.more { grid-template-rows: 1fr; transition: none; }
 		.quote em { animation: none; }
@@ -1185,8 +1153,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.fig, .scanband, .fig .scan, .scanline, .shaft, .fig::after, .confetti-css i, .glints i { animation: none; }
-		.scanband, .scanline { display: none; }
+		.fig, .fig .scan, .scanline, .shaft, .fig::after, .confetti-css i, .glints i { animation: none; }
+		.fig .scan, .scanline { display: none; }
 		.more { transition: none; }
 	}
 </style>
